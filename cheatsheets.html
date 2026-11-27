@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/lib/icons/codyr-logo.svg" />
+  <title>Master DSA Cheatsheet Portal — Codyr</title>
+  <script src="/lib/gsap.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ephesis&family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #6f7f4a;
+      color: #0f172a;
+    }
+    .font-ephesis {
+      font-family: 'Ephesis', cursive;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .neuro-card {
+      background: #f1f5f9;
+      border: 2px solid #334155;
+      box-shadow: 4px 4px 0px 0px #334155;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .neuro-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 6px 6px 0px 0px #334155;
+    }
+    .neuro-btn {
+      background: #f8fafc;
+      border: 2px solid #334155;
+      box-shadow: 2.5px 2.5px 0px 0px #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .neuro-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 3.5px 3.5px 0px 0px #334155;
+    }
+    .neuro-btn:active {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1px 1px 0px 0px #334155;
+    }
+    .neuro-btn-primary {
+      background: #fbbf24;
+      color: #0f172a;
+    }
+    .lang-pill-active {
+      background-color: #fbbf24 !important;
+      color: #0f172a !important;
+      font-weight: 800;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #cbd5e1; }
+    ::-webkit-scrollbar-thumb { background: #64748b; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-300 selection:text-slate-900">
+
+  <!-- ==========================================
+       1. NAV BAR (Identical to index.html)
+  =========================================== -->
+  <nav class="sticky top-0 z-50 flex items-center justify-between border-b-2 border-slate-700 bg-[#5a683a] px-4 py-3 md:px-8 md:py-3.5 shadow-sm">
+    <div class="flex items-center gap-6 lg:gap-10">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <img src="/lib/icons/codyr-logo.svg" alt="Codyr Logo" class="w-9 h-9 rounded-md bg-amber-400 border-2 border-slate-700 shadow-[2px_2px_0px_0px_#334155] object-contain p-0.5">
+        <div class="flex items-baseline gap-1.5">
+          <span class="text-xl md:text-2xl font-black tracking-tight text-slate-100">Codyr</span>
+          <span class="hidden sm:inline-block text-[10px] font-black uppercase tracking-wider bg-slate-700 text-slate-100 px-1.5 py-0.5 rounded">CHEATSHEETS</span>
+        </div>
+      </a>
+
+      <div class="hidden items-center gap-6 md:flex text-sm font-extrabold text-slate-100">
+        <a href="index.html#how-it-works" class="hover:text-amber-300 hover:underline underline-offset-4">How It Works</a>
+        <a href="index.html#visualizer" class="hover:text-amber-300 hover:underline underline-offset-4">Virtual Arena</a>
+        <a href="cheatsheets.html" class="text-amber-300 underline underline-offset-4 font-bold">DSA Cheatsheets</a>
+        <a href="index.html#dry-run-matrix" class="hover:text-amber-300 hover:underline underline-offset-4">Dry-Run Matrix</a>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <!-- Explanation Language Preference (English / Hinglish) -->
+      <div class="flex items-center border-2 border-slate-700 rounded-md overflow-hidden bg-slate-200 shadow-[2px_2px_0px_0px_#334155] text-[11px] font-black shrink-0" title="Language Preference">
+        <button onclick="setExplainLang('english')" id="expLang_english" class="px-2 sm:px-2.5 py-1 bg-slate-700 text-slate-100 transition-colors cursor-pointer">
+          English
+        </button>
+        <button onclick="setExplainLang('hinglish')" id="expLang_hinglish" class="px-2 sm:px-2.5 py-1 text-slate-700 hover:bg-slate-300 transition-colors cursor-pointer">
+          Hinglish
+        </button>
+      </div>
+
+      <div class="hidden md:flex items-center gap-1.5 px-3 py-1 bg-slate-200 border-2 border-slate-700 rounded-md text-xs font-black text-slate-700 shadow-[1.5px_1.5px_0px_0px_#334155]">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>22 Master Patterns</span>
+      </div>
+
+      <!-- GitHub Creator Credit -->
+      <a href="https://github.com/krish2214" target="_blank" rel="noopener noreferrer" class="neuro-btn px-2.5 sm:px-3 py-1 rounded-md text-xs font-black flex items-center gap-1.5 bg-slate-900 text-slate-100 hover:bg-slate-800 shadow-[1.5px_1.5px_0px_0px_#1e293b]" title="Created by Krish (GitHub)">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <span class="hidden sm:inline">krish2214</span>
+      </a>
+
+      <a href="index.html" class="hidden sm:inline-flex neuro-btn neuro-btn-primary px-3 sm:px-4 py-1.5 rounded-md text-xs md:text-sm font-black whitespace-nowrap">
+        ⚡ Launch Studio
+      </a>
+      <a href="index.html" class="sm:hidden neuro-btn neuro-btn-primary px-2.5 py-1 rounded-md text-xs font-black" title="Studio">
+        ⚡
+      </a>
+    </div>
+  </nav>
+
+  <!-- ==========================================
+       2. HERO HEADER
+  =========================================== -->
+  <header class="relative mx-auto w-full max-w-6xl px-4 pt-8 pb-6 text-center overflow-hidden">
+    <div class="hidden lg:block absolute top-6 left-6 text-3xl opacity-40 -rotate-12 select-none pointer-events-none">⚙️</div>
+    <div class="hidden lg:block absolute bottom-6 left-12 text-3xl opacity-40 rotate-6 select-none pointer-events-none">💬</div>
+    <div class="hidden lg:block absolute top-8 right-10 text-3xl opacity-40 rotate-12 select-none pointer-events-none">⚡</div>
+    <div class="hidden lg:block absolute bottom-6 right-16 text-3xl opacity-40 -rotate-6 select-none pointer-events-none">🏆</div>
+
+    <div class="inline-flex items-center gap-2 rounded-full border-2 border-slate-700 bg-slate-100 px-4 py-1.5 text-xs font-extrabold text-slate-800 shadow-[2px_2px_0px_0px_#334155]">
+      <span class="w-2 h-2 rounded-full bg-amber-400 border border-slate-700 animate-pulse"></span>
+      <span id="heroBadgeText">Master Decision Matrix & Comprehensive DSA Recognition Guide</span>
+      <span class="text-xs">➔</span>
+    </div>
+
+    <h1 class="mt-4 text-3xl sm:text-4xl md:text-5xl font-black leading-[1.1] tracking-tight text-slate-100 drop-shadow-[2px_2px_0px_#334155]">
+      <span id="heroTitleMain">Crush Every Algorithm.</span><br>
+      <span id="heroTitleSub">Ace Your Interviews</span> <span id="heroTitleCursive" class="font-ephesis font-normal text-4xl sm:text-5xl md:text-7xl inline-block text-amber-300">Fearlessly.</span>
+    </h1>
+
+    <p id="heroDescText" class="mx-auto mt-2 max-w-3xl text-xs sm:text-sm font-bold text-slate-100/90 leading-relaxed px-2">
+      Every trick, pattern, and algorithm across the internet—with complete multi-language blueprints for Python, C++, Java, C & JavaScript, AST clues, mental models, time & space complexities, and pitfalls.
+    </p>
+
+    <!-- Search Box -->
+    <div class="mt-6 max-w-2xl mx-auto relative">
+      <input 
+        id="searchBox" 
+        type="text" 
+        oninput="handleSearch(this.value)" 
+        placeholder="🔍 Search any algorithm, pattern, keyword, or problem (e.g. cycle, knapsack, window, trie, dsu, O(1))..." 
+        class="w-full rounded-xl border-2 border-slate-700 bg-slate-100 px-5 py-3.5 pr-24 font-mono text-xs md:text-sm text-slate-900 shadow-[4px_4px_0px_0px_#334155] outline-none focus:border-amber-400 transition-colors"
+      />
+      <button 
+        onclick="clearSearch()" 
+        id="clearSearchBtn" 
+        class="hidden absolute right-3 top-1/2 -translate-y-1/2 bg-slate-300 hover:bg-slate-400 text-slate-800 text-[11px] font-black px-2.5 py-1 rounded-md border border-slate-700 shadow-sm"
+      >
+        Clear ✕
+      </button>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div id="filterPillsContainer" class="mt-5 flex flex-wrap items-center justify-center gap-1.5">
+      <button onclick="setCategory('all')" class="filter-pill neuro-btn lang-pill-active px-3 py-1.5 rounded-lg text-xs font-black" data-cat="all">All (22)</button>
+      <button onclick="setCategory('pointers')" class="filter-pill neuro-btn px-3 py-1.5 rounded-lg text-xs font-black" data-cat="pointers">👉 Two Pointers & Cycle</button>
+      <button onclick="setCategory('list')" class="filter-pill neuro-btn px-3 py-1.5 rounded-lg text-xs font-black" data-cat="list">🔗 Linked Lists</button>
+      <button onclick="setCategory('window')" class="filter-pill neuro-btn px-3 py-1.5 rounded-lg text-xs font-black" data-cat="window">🔎 Sliding Window</button>
+      <button onclick="setCategory('stack')" class="filter-pill neuro-btn px-3 py-1.5 rounded-lg text-xs font-black" data-cat="stack">🥞 Monotonic Stack & Deque</button>
+      <button onclick="setCategory('search')" class="filter-pill neuro-btn px-3 py-1.5 rounded-lg text-xs font-black" data-cat="search">🎯 Binary Search on Answer</button>
+      <button onclick="setCategory('tree')" class="filter-pill neuro-btn px-3 py-1.5 rounded-lg text-xs font-black" data-cat="tree">🌳 Binary Tree & BST</button>
+      <button onclick="setCategory('graph')" class="filter-pill neuro-btn px-3 py-1.5 rounded-lg text-xs font-black" data-cat="graph">🕸️ Graphs & Dijkstra</button>
+      <button onclick="setCategory('dsu')" class="filter-pill neuro-btn px-3 py-1.5 rounded-lg text-xs font-black" data-cat="dsu">⚡ Disjoint Set & Topo</button>
+      <button onclick="setCategory('dp')" class="filter-pill neuro-btn px-3 py-1.5 rounded-lg text-xs font-black" data-cat="dp">🧱 Dynamic Programming</button>
+      <button onclick="setCategory('intervals')" class="filter-pill neuro-btn px-3 py-1.5 rounded-lg text-xs font-black" data-cat="intervals">📏 Intervals & Sweep-Line</button>
+      <button onclick="setCategory('prefix')" class="filter-pill neuro-btn px-3 py-1.5 rounded-lg text-xs font-black" data-cat="prefix">➕ Prefix Sum & Diff</button>
+      <button onclick="setCategory('bits')" class="filter-pill neuro-btn px-3 py-1.5 rounded-lg text-xs font-black" data-cat="bits">💡 Bit Tricks & Hacks</button>
+      <button onclick="setCategory('backtracking')" class="filter-pill neuro-btn px-3 py-1.5 rounded-lg text-xs font-black" data-cat="backtracking">🧭 Backtracking & Trie</button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       3. CHEATSHEETS GRID
+  =========================================== -->
+  <main class="mx-auto w-full max-w-7xl px-4 md:px-8 pb-16 flex-1">
+    <div id="cheatsheetGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated via renderCards() -->
+    </div>
+
+    <!-- Empty Results State -->
+    <div id="noResultsState" class="hidden neuro-card rounded-xl p-12 text-center max-w-md mx-auto my-8">
+      <div class="text-5xl mb-3">🔍</div>
+      <h3 class="text-lg font-black text-slate-900 mb-1">No matching pattern found</h3>
+      <p class="text-xs font-bold text-slate-600 mb-4">Try searching for keywords like "cycle", "knapsack", "window", "trie", or "O(1)".</p>
+      <button onclick="clearSearch()" class="neuro-btn neuro-btn-primary px-4 py-1.5 rounded-lg text-xs font-black">Reset Search</button>
+    </div>
+  </main>
+
+  <!-- ==========================================
+       4. FOOTER
+  =========================================== -->
+  <footer class="mt-12 border-t-2 border-slate-700 bg-[#5a683a] px-4 pt-8 pb-6 text-center">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 md:flex-row">
+      <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
+        <img src="/lib/icons/codyr-logo.svg" alt="Codyr Logo" class="w-8 h-8 rounded-md bg-amber-400 border-2 border-slate-700 shadow-[1.5px_1.5px_0px_0px_#334155] object-contain p-0.5">
+        <div class="text-left">
+          <span class="text-sm font-black text-slate-100 block leading-tight">Codyr</span>
+          <span class="text-[11px] text-slate-200/80 font-bold block leading-tight">Universal Code Animator & Dry-Runner</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-4 text-xs font-bold text-slate-100">
+        <a href="index.html" class="hover:text-amber-300 underline underline-offset-4">Code Studio</a>
+        <a href="cheatsheets.html" class="hover:text-amber-300 underline underline-offset-4 text-amber-300">DSA Cheatsheets</a>
+      </div>
+      <div class="flex items-center justify-center gap-2 text-xs font-bold text-slate-100 flex-wrap">
+        <span>Designed & Built with 💛 by</span>
+        <a href="https://github.com/krish2214" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-slate-900 text-amber-300 px-3 py-1 rounded-md border border-slate-700 font-mono font-black hover:bg-slate-800 shadow-[1.5px_1.5px_0px_#1e293b] transition-all">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>Krish (@krish2214)</span>
+        </a>
+      </div>
+      <p class="text-xs font-bold text-slate-200/80">© 2026 Codyr Universal Code Animator. C / C++ / Java / Python / JS Studio.</p>
+    </div>
+    <div class="mt-4 font-black text-[14vw] leading-none tracking-tight text-white/15 select-none pointer-events-none">
+      CODYR
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       5. JAVASCRIPT LOGIC
+  =========================================== -->
+  <script>
+    const CHEATSHEETS_DATA = [
+  {
+    "id": "two_pointers_opposite",
+    "category": "pointers",
+    "emoji": "\ud83d\udc49\ud83d\udc48",
+    "title": {
+      "en": "Two Pointers (Opposite Ends Collision)",
+      "hi": "Two Pointers (Dono Kinaron Se Takrav)"
+    },
+    "badge": {
+      "en": "Sorted Array / Palindrome",
+      "hi": "Sorted Array / Pair Search"
+    },
+    "timeComplexity": "O(N) Time",
+    "spaceComplexity": "O(1) Space",
+    "whenToUse": {
+      "en": "When the array is sorted (or can be sorted), searching for target pair sums, container boundaries, trapping rainwater, or validating palindromes.",
+      "hi": "Jab array already sorted ho, do numbers ka target sum nikalna ho, paani trap karna ho, ya palindrome check karna ho."
+    },
+    "triggerKeywords": [
+      "Sorted array",
+      "find pair",
+      "target sum",
+      "two sum II",
+      "container with most water",
+      "valid palindrome",
+      "triplet sum"
+    ],
+    "codeClues": {
+      "en": "int left = 0, right = n - 1; while (left < right) { int sum = nums[left] + nums[right]; if (sum == target) return; else if (sum < target) left++; else right--; }",
+      "hi": "left = 0 aur right = n - 1 se start hota hai, while (left < right) chalta hai, condition ke mutabik pointers ek doosre ki taraf aate hain."
+    },
+    "mentalModel": "Left pointer [0] \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25b6        \u25c0\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 [n-1] Right pointer\nSum too small? Advance Left. Sum too large? Decrement Right.",
+    "pitfalls": {
+      "en": "Applying two pointers on unsorted data without sorting first, or handling duplicate elements incorrectly in 3Sum (skipping duplicates with while nums[i]==nums[i-1]).",
+      "hi": "Bina sorted array ke two pointers lagana, ya duplicate numbers ko skip na karna jisse infinite loop ya duplicate answers aa jayein."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 167",
+        "title": "Two Sum II - Input Sorted",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 15",
+        "title": "3Sum (Triplet Collision)",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 11",
+        "title": "Container With Most Water",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 42",
+        "title": "Trapping Rain Water",
+        "diff": "Hard"
+      }
+    ],
+    "codeSnippets": {
+      "python": "def twoSum(numbers: list[int], target: int) -> list[int]:\n    left, right = 0, len(numbers) - 1\n    while left < right:\n        curr_sum = numbers[left] + numbers[right]\n        if curr_sum == target:\n            return [left + 1, right + 1]\n        elif curr_sum < target:\n            left += 1\n        else:\n            right -= 1\n    return []",
+      "cpp": "vector<int> twoSum(vector<int>& nums, int target) {\n    int left = 0, right = nums.size() - 1;\n    while (left < right) {\n        int sum = nums[left] + nums[right];\n        if (sum == target) return {left + 1, right + 1};\n        else if (sum < target) left++;\n        else right--;\n    }\n    return {};\n}",
+      "java": "public int[] twoSum(int[] nums, int target) {\n    int left = 0, right = nums.length - 1;\n    while (left < right) {\n        int sum = nums[left] + nums[right];\n        if (sum == target) return new int[]{left + 1, right + 1};\n        else if (sum < target) left++;\n        else right--;\n    }\n    return new int[]{};\n}",
+      "c": "int* twoSum(int* nums, int n, int target, int* returnSize) {\n    int left = 0, right = n - 1;\n    while (left < right) {\n        int sum = nums[left] + nums[right];\n        if (sum == target) {\n            int* res = (int*)malloc(2 * sizeof(int));\n            res[0] = left + 1; res[1] = right + 1;\n            *returnSize = 2; return res;\n        } else if (sum < target) left++;\n        else right--;\n    }\n    *returnSize = 0; return NULL;\n}",
+      "javascript": "function twoSum(nums, target) {\n    let left = 0, right = nums.length - 1;\n    while (left < right) {\n        const sum = nums[left] + nums[right];\n        if (sum === target) return [left + 1, right + 1];\n        else if (sum < target) left++;\n        else right--;\n    }\n    return [];\n}"
+    },
+    "templateKey": "valid_palindrome"
+  },
+  {
+    "id": "fast_slow_pointers",
+    "category": "pointers",
+    "emoji": "\ud83d\udc22\ud83d\udc07",
+    "title": {
+      "en": "Fast & Slow Pointers (Floyd's Cycle Finding)",
+      "hi": "Fast & Slow Pointers (Kachhua aur Khargosh)"
+    },
+    "badge": {
+      "en": "Cycle Detection / Midpoint",
+      "hi": "Cycle Check & Midpoint"
+    },
+    "timeComplexity": "O(N) Time",
+    "spaceComplexity": "O(1) Space",
+    "whenToUse": {
+      "en": "Detecting loops/cycles in linked lists or array state graphs, finding the exact middle node of a list, or solving 'Happy Number' without allocating hash sets.",
+      "hi": "Linked list ya array transitions mein cycle dhoondhna, list ka theek beech wala (middle) node nikalna, bina hash set kiye O(1) space mein."
+    },
+    "triggerKeywords": [
+      "Linked list cycle",
+      "detect loop",
+      "middle of list",
+      "happy number",
+      "find duplicate number (Floyd)"
+    ],
+    "codeClues": {
+      "en": "ListNode *slow = head, *fast = head; while (fast && fast->next) { slow = slow->next; fast = fast->next->next; if (slow == fast) return true; }",
+      "hi": "slow 1 kadam aage badhta hai, fast 2 kadam aage badhta hai; agar cycle hai toh dono zaroor aapas mein milte hain."
+    },
+    "mentalModel": "Track: \u2500\u2500\u25b6 [ 1 ] \u2500\u2500\u25b6 [ 2 ] \u2500\u2500\u25b6 [ 3 ] \u2500\u2500\u2510\n                      \u25b2               \u25bc\n                      \u2514\u2500\u2500\u2500\u2500\u2500 [ 4 ] \u2500\u2500\u2500\u2518\nFast moves 2x speed; if looped, distance closes by 1 node every tick.",
+    "pitfalls": {
+      "en": "Null pointer dereference: forgetting to guard both 'while (fast != null && fast.next != null)'. Always check both before advancing fast by 2 steps.",
+      "hi": "while condition mein sirf fast check karna aur fast.next check na karna, jisse null pointer crash ho jata hai."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 141",
+        "title": "Linked List Cycle",
+        "diff": "Easy"
+      },
+      {
+        "num": "LC 142",
+        "title": "Linked List Cycle II (Entry Point)",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 876",
+        "title": "Middle of the Linked List",
+        "diff": "Easy"
+      },
+      {
+        "num": "LC 287",
+        "title": "Find the Duplicate Number",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "def hasCycle(head) -> bool:\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow == fast:\n            return True\n    return False",
+      "cpp": "bool hasCycle(ListNode *head) {\n    ListNode *slow = head, *fast = head;\n    while (fast && fast->next) {\n        slow = slow->next;\n        fast = fast->next->next;\n        if (slow == fast) return true;\n    }\n    return false;\n}",
+      "java": "public boolean hasCycle(ListNode head) {\n    ListNode slow = head, fast = head;\n    while (fast != null && fast.next != null) {\n        slow = slow.next;\n        fast = fast.next.next;\n        if (slow == fast) return true;\n    }\n    return false;\n}",
+      "c": "bool hasCycle(struct ListNode *head) {\n    struct ListNode *slow = head, *fast = head;\n    while (fast != NULL && fast->next != NULL) {\n        slow = slow->next;\n        fast = fast->next->next;\n        if (slow == fast) return true;\n    }\n    return false;\n}",
+      "javascript": "function hasCycle(head) {\n    let slow = head, fast = head;\n    while (fast && fast.next) {\n        slow = slow.next;\n        fast = fast.next.next;\n        if (slow === fast) return true;\n    }\n    return false;\n}"
+    },
+    "templateKey": "linked_list_cycle"
+  },
+  {
+    "id": "sliding_window",
+    "category": "window",
+    "emoji": "\ud83d\udd0e",
+    "title": {
+      "en": "Sliding Window (Fixed & Dynamic / Shrinkable)",
+      "hi": "Sliding Window (Khidki Technique)"
+    },
+    "badge": {
+      "en": "Subarrays / Substrings",
+      "hi": "Continuous Slice Search"
+    },
+    "timeComplexity": "O(N) Amortized",
+    "spaceComplexity": "O(K) Auxiliary Map / O(1)",
+    "whenToUse": {
+      "en": "Longest contiguous subarray with sum <= K, shortest substring containing all characters, longest substring without repeating characters, maximum sum of size K.",
+      "hi": "'Longest contiguous subarray', 'shortest substring jisme sabhi characters hon', ya fixed size K ka maximum average/sum nikalne ke liye."
+    },
+    "triggerKeywords": [
+      "Contiguous subarray",
+      "longest substring",
+      "fixed size K",
+      "minimum window substring",
+      "no repeating characters",
+      "at most K distinct"
+    ],
+    "codeClues": {
+      "en": "int left = 0; for (int right = 0; right < n; right++) { add(nums[right]); while (window_invalid) { remove(nums[left]); left++; } maxLen = max(maxLen, right - left + 1); }",
+      "hi": "right pointer window expand karta hai, jab condition toot jaye toh left pointer window ko shrink karta hai."
+    },
+    "mentalModel": "Window [ left .... right ] expands by advancing right \u2794\nWhen condition violates, left catches up \u2794 shrinking window.",
+    "pitfalls": {
+      "en": "Using a nested O(N^2) restart loop instead of advancing left monotonically. Left only advances forward, never resets back to 0.",
+      "hi": "Left pointer ko wapas 0 par reset kar dena. Left hamesha aage hi badhta hai (amortized 2N operations total)."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 3",
+        "title": "Longest Substring Without Repeating",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 76",
+        "title": "Minimum Window Substring",
+        "diff": "Hard"
+      },
+      {
+        "num": "LC 209",
+        "title": "Minimum Size Subarray Sum",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 424",
+        "title": "Longest Repeating Character Replacement",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "def lengthOfLongestSubstring(s: str) -> int:\n    char_map = {}\n    left = max_len = 0\n    for right, ch in enumerate(s):\n        if ch in char_map and char_map[ch] >= left:\n            left = char_map[ch] + 1\n        char_map[ch] = right\n        max_len = max(max_len, right - left + 1)\n    return max_len",
+      "cpp": "int lengthOfLongestSubstring(string s) {\n    unordered_map<char, int> seen;\n    int left = 0, maxLen = 0;\n    for (int right = 0; right < s.length(); right++) {\n        if (seen.count(s[right]) && seen[s[right]] >= left)\n            left = seen[s[right]] + 1;\n        seen[s[right]] = right;\n        maxLen = max(maxLen, right - left + 1);\n    }\n    return maxLen;\n}",
+      "java": "public int lengthOfLongestSubstring(String s) {\n    Map<Character, Integer> seen = new HashMap<>();\n    int left = 0, maxLen = 0;\n    for (int right = 0; right < s.length(); right++) {\n        char ch = s.charAt(right);\n        if (seen.containsKey(ch) && seen.get(ch) >= left)\n            left = seen.get(ch) + 1;\n        seen.put(ch, right);\n        maxLen = Math.max(maxLen, right - left + 1);\n    }\n    return maxLen;\n}",
+      "c": "int lengthOfLongestSubstring(char* s) {\n    int lastPos[256];\n    for (int i = 0; i < 256; i++) lastPos[i] = -1;\n    int left = 0, maxLen = 0, len = strlen(s);\n    for (int right = 0; right < len; right++) {\n        unsigned char ch = (unsigned char)s[right];\n        if (lastPos[ch] >= left) left = lastPos[ch] + 1;\n        lastPos[ch] = right;\n        int cur = right - left + 1;\n        if (cur > maxLen) maxLen = cur;\n    }\n    return maxLen;\n}",
+      "javascript": "function lengthOfLongestSubstring(s) {\n    const map = new Map();\n    let left = 0, maxLen = 0;\n    for (let right = 0; right < s.length; right++) {\n        const ch = s[right];\n        if (map.has(ch) && map.get(ch) >= left) left = map.get(ch) + 1;\n        map.set(ch, right);\n        maxLen = Math.max(maxLen, right - left + 1);\n    }\n    return maxLen;\n}"
+    },
+    "templateKey": "longest_substring"
+  },
+  {
+    "id": "linked_list_tricks",
+    "category": "list",
+    "emoji": "\ud83d\udd17",
+    "title": {
+      "en": "Linked List In-Place Reversal & Dummy Head",
+      "hi": "Linked List In-Place Reversal & Dummy Head"
+    },
+    "badge": {
+      "en": "Pointer Rewiring",
+      "hi": "3 Pointers Link Flip"
+    },
+    "timeComplexity": "O(N) Time",
+    "spaceComplexity": "O(1) Space",
+    "whenToUse": {
+      "en": "In-place sequence reversal without extra arrays, merging K sorted lists, deleting nodes with edge case at head, reordering lists.",
+      "hi": "Bina extra space ke list ko ulta karna, dummy node lagakar head delete/insert bugs se bachna, ya lists merge karna."
+    },
+    "triggerKeywords": [
+      "Reverse linked list",
+      "dummy node",
+      "nextTemp = curr->next",
+      "reorder list",
+      "palindrome list",
+      "swap nodes in pairs"
+    ],
+    "codeClues": {
+      "en": "ListNode *prev = nullptr, *curr = head; while (curr) { ListNode *nextTemp = curr->next; curr->next = prev; prev = curr; curr = nextTemp; } return prev;",
+      "hi": "curr->next ko ulta karne se pehle agle node ko 'nextTemp' mein store karna taaki baaki list loose na ho."
+    },
+    "mentalModel": "Before: [Prev: NULL]      [Curr: 1] \u2500\u2500\u25b6 [Next: 2] \u2500\u2500\u25b6 [ 3 ]\nStep:   [Prev: NULL] \u25c0\u2500\u2500 [Curr: 1]      [NextTemp: 2] \u2500\u2500\u25b6 [ 3 ]\nAdvance:                 [Prev: 1]      [Curr: 2] ...",
+    "pitfalls": {
+      "en": "Rewiring curr->next before saving curr->next. The rest of the list is permanently lost in garbage collection. Always save nextTemp first.",
+      "hi": "Pehle nextTemp save na karne par memory leak ya lost pointer bug ho jata hai."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 206",
+        "title": "Reverse Linked List",
+        "diff": "Easy"
+      },
+      {
+        "num": "LC 92",
+        "title": "Reverse Linked List II (Between L & R)",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 21",
+        "title": "Merge Two Sorted Lists",
+        "diff": "Easy"
+      },
+      {
+        "num": "LC 143",
+        "title": "Reorder List",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "def reverseList(head):\n    prev, curr = None, head\n    while curr:\n        next_temp = curr.next\n        curr.next = prev\n        prev = curr\n        curr = next_temp\n    return prev",
+      "cpp": "ListNode* reverseList(ListNode* head) {\n    ListNode *prev = nullptr, *curr = head;\n    while (curr) {\n        ListNode *nextTemp = curr->next;\n        curr->next = prev;\n        prev = curr;\n        curr = nextTemp;\n    }\n    return prev;\n}",
+      "java": "public ListNode reverseList(ListNode head) {\n    ListNode prev = null, curr = head;\n    while (curr != null) {\n        ListNode nextTemp = curr.next;\n        curr.next = prev;\n        prev = curr;\n        curr = nextTemp;\n    }\n    return prev;\n}",
+      "c": "struct ListNode* reverseList(struct ListNode* head) {\n    struct ListNode *prev = NULL, *curr = head;\n    while (curr != NULL) {\n        struct ListNode *nextTemp = curr->next;\n        curr->next = prev;\n        prev = curr;\n        curr = nextTemp;\n    }\n    return prev;\n}",
+      "javascript": "function reverseList(head) {\n    let prev = null, curr = head;\n    while (curr) {\n        const nextTemp = curr.next;\n        curr.next = prev;\n        prev = curr;\n        curr = nextTemp;\n    }\n    return prev;\n}"
+    },
+    "templateKey": "reverse_linked_list"
+  },
+  {
+    "id": "monotonic_stack",
+    "category": "stack",
+    "emoji": "\ud83e\udd5e",
+    "title": {
+      "en": "Monotonic Stack (Next Greater / Smaller Element)",
+      "hi": "Monotonic Stack (Agla Bada / Chhota Element)"
+    },
+    "badge": {
+      "en": "Amortized O(N)",
+      "hi": "Sorted Stack Pattern"
+    },
+    "timeComplexity": "O(N) Amortized",
+    "spaceComplexity": "O(N) Stack Space",
+    "whenToUse": {
+      "en": "Finding the Next Greater Element, Previous Smaller Element, Daily Temperatures, or largest rectangle under histogram heights.",
+      "hi": "Kisi bhi element ke liye agla sabse bada number dhoondhna, daily temperatures problem, ya histogram ka maximum rectangle area."
+    },
+    "triggerKeywords": [
+      "Next greater element",
+      "previous smaller",
+      "daily temperatures",
+      "largest rectangle in histogram",
+      "online stock span"
+    ],
+    "codeClues": {
+      "en": "stack<int> st; for (int i = 0; i < n; i++) { while (!st.empty() && nums[i] > nums[st.top()]) { ans[st.top()] = nums[i]; st.pop(); } st.push(i); }",
+      "hi": "Stack mein indices store hote hain; jab naya number stack ke top se bada aaye, tab tak purane numbers ko pop karke unka answer set karte hain."
+    },
+    "mentalModel": "Heights: [ 73, 74, 75, 71, 69, 72 ]\nStack holds strictly decreasing heights. When a taller height arrives, it 'resolves' and pops all shorter candidates.",
+    "pitfalls": {
+      "en": "Storing values instead of indices in stack. Storing indices is strictly superior because you can compute both distance (i - stack.top()) and value (nums[stack.top()]).",
+      "hi": "Stack mein index ki jagah value store karna. Index store karne se distance (i - top) aur value dono mil jaate hain."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 739",
+        "title": "Daily Temperatures",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 496",
+        "title": "Next Greater Element I",
+        "diff": "Easy"
+      },
+      {
+        "num": "LC 84",
+        "title": "Largest Rectangle in Histogram",
+        "diff": "Hard"
+      },
+      {
+        "num": "LC 901",
+        "title": "Online Stock Span",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "def dailyTemperatures(temperatures: list[int]) -> list[int]:\n    n = len(temperatures)\n    ans = [0] * n\n    stack = []  # indices\n    for i, t in enumerate(temperatures):\n        while stack and t > temperatures[stack[-1]]:\n            prev_i = stack.pop()\n            ans[prev_i] = i - prev_i\n        stack.append(i)\n    return ans",
+      "cpp": "vector<int> dailyTemperatures(vector<int>& temperatures) {\n    int n = temperatures.size();\n    vector<int> ans(n, 0);\n    stack<int> st;\n    for (int i = 0; i < n; i++) {\n        while (!st.empty() && temperatures[i] > temperatures[st.top()]) {\n            int prev = st.top(); st.pop();\n            ans[prev] = i - prev;\n        }\n        st.push(i);\n    }\n    return ans;\n}",
+      "java": "public int[] dailyTemperatures(int[] temperatures) {\n    int n = temperatures.length;\n    int[] ans = new int[n];\n    Deque<Integer> stack = new ArrayDeque<>();\n    for (int i = 0; i < n; i++) {\n        while (!stack.isEmpty() && temperatures[i] > temperatures[stack.peek()]) {\n            int prev = stack.pop();\n            ans[prev] = i - prev;\n        }\n        stack.push(i);\n    }\n    return ans;\n}",
+      "c": "int* dailyTemperatures(int* temperatures, int n, int* returnSize) {\n    int* ans = (int*)calloc(n, sizeof(int));\n    int* stack = (int*)malloc(n * sizeof(int));\n    int top = -1;\n    for (int i = 0; i < n; i++) {\n        while (top >= 0 && temperatures[i] > temperatures[stack[top]]) {\n            int prev = stack[top--];\n            ans[prev] = i - prev;\n        }\n        stack[++top] = i;\n    }\n    free(stack);\n    *returnSize = n;\n    return ans;\n}",
+      "javascript": "function dailyTemperatures(temperatures) {\n    const n = temperatures.length;\n    const ans = new Array(n).fill(0);\n    const stack = [];\n    for (let i = 0; i < n; i++) {\n        while (stack.length && temperatures[i] > temperatures[stack[stack.length - 1]]) {\n            const prev = stack.pop();\n            ans[prev] = i - prev;\n        }\n        stack.push(i);\n    }\n    return ans;\n}"
+    },
+    "templateKey": "bookshelf"
+  },
+  {
+    "id": "binary_search_answer",
+    "category": "search",
+    "emoji": "\ud83c\udfaf",
+    "title": {
+      "en": "Binary Search on Answer / Range Halving",
+      "hi": "Binary Search on Answer (Range Halving)"
+    },
+    "badge": {
+      "en": "Monotonic Feasibility",
+      "hi": "O(log(Range)) Optimization"
+    },
+    "timeComplexity": "O(N log(Range))",
+    "spaceComplexity": "O(1) Space",
+    "whenToUse": {
+      "en": "When asked for the 'minimum maximum' or 'maximum minimum', or 'find the smallest capacity/speed that finishes within H hours'. Feasibility check is monotonic.",
+      "hi": "'Minimum capacity/speed dhoondho jo kaam H hours mein pura kar de', ya 'maximum minimum distance'. Check function monotonic hota hai."
+    },
+    "triggerKeywords": [
+      "Minimum maximum",
+      "maximum minimum",
+      "canFinish(speed)",
+      "Koko eating bananas",
+      "capacity to ship",
+      "split array largest sum"
+    ],
+    "codeClues": {
+      "en": "long low = 1, high = maxVal, ans = high; while (low <= high) { long mid = low + (high - low)/2; if (isPossible(mid)) { ans = mid; high = mid - 1; } else low = mid + 1; } return ans;",
+      "hi": "low aur high ke beech mid check karo; agar mid valid hai toh chhota try karo (high = mid - 1), warna bada (low = mid + 1)."
+    },
+    "mentalModel": "Feasibility: [ False, False, False, TRUE, TRUE, TRUE ]\n                                     \u25b2\nBinary search pinpoints the exact boundary transition in log\u2082(Range) steps.",
+    "pitfalls": {
+      "en": "Integer overflow in calculating mid: always use 'mid = low + (high - low)/2' instead of '(low + high)/2'.",
+      "hi": "low + high se 32-bit integer overflow ho sakta hai. Hamesha 'low + (high - low)/2' use karein."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 875",
+        "title": "Koko Eating Bananas",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 1011",
+        "title": "Capacity To Ship Packages Within D Days",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 410",
+        "title": "Split Array Largest Sum",
+        "diff": "Hard"
+      },
+      {
+        "num": "LC 153",
+        "title": "Find Minimum in Rotated Sorted Array",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "def minEatingSpeed(piles: list[int], h: int) -> int:\n    low, high = 1, max(piles)\n    ans = high\n    while low <= high:\n        mid = (low + high) // 2\n        hours = sum((p + mid - 1) // mid for p in piles)\n        if hours <= h:\n            ans = mid\n            high = mid - 1\n        else:\n            low = mid + 1\n    return ans",
+      "cpp": "int minEatingSpeed(vector<int>& piles, int h) {\n    int low = 1, high = *max_element(piles.begin(), piles.end());\n    int ans = high;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        long long hours = 0;\n        for (int p : piles) hours += (p + mid - 1) / mid;\n        if (hours <= h) {\n            ans = mid;\n            high = mid - 1;\n        } else {\n            low = mid + 1;\n        }\n    }\n    return ans;\n}",
+      "java": "public int minEatingSpeed(int[] piles, int h) {\n    int low = 1, high = 0;\n    for (int p : piles) high = Math.max(high, p);\n    int ans = high;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        long hours = 0;\n        for (int p : piles) hours += (p + mid - 1) / mid;\n        if (hours <= h) {\n            ans = mid;\n            high = mid - 1;\n        } else {\n            low = mid + 1;\n        }\n    }\n    return ans;\n}",
+      "c": "int minEatingSpeed(int* piles, int n, int h) {\n    int low = 1, high = 0;\n    for (int i = 0; i < n; i++) if (piles[i] > high) high = piles[i];\n    int ans = high;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        long long hours = 0;\n        for (int i = 0; i < n; i++) hours += (piles[i] + mid - 1) / mid;\n        if (hours <= h) {\n            ans = mid;\n            high = mid - 1;\n        } else {\n            low = mid + 1;\n        }\n    }\n    return ans;\n}",
+      "javascript": "function minEatingSpeed(piles, h) {\n    let low = 1, high = Math.max(...piles);\n    let ans = high;\n    while (low <= high) {\n        const mid = Math.floor(low + (high - low) / 2);\n        let hours = 0;\n        for (const p of piles) hours += Math.ceil(p / mid);\n        if (hours <= h) {\n            ans = mid;\n            high = mid - 1;\n        } else {\n            low = mid + 1;\n        }\n    }\n    return ans;\n}"
+    },
+    "templateKey": "sliding_window"
+  },
+  {
+    "id": "binary_tree_dfs",
+    "category": "tree",
+    "emoji": "\ud83c\udf33",
+    "title": {
+      "en": "Binary Tree DFS (Pre/In/Postorder, Path Sum, LCA)",
+      "hi": "Binary Tree DFS (Path Sum & Ancestors)"
+    },
+    "badge": {
+      "en": "Recursion / Call Stack",
+      "hi": "Branching Subtrees"
+    },
+    "timeComplexity": "O(N) Time",
+    "spaceComplexity": "O(H) Call Stack Space",
+    "whenToUse": {
+      "en": "Root-to-leaf path sums, max depth, diameter of tree, validating BST, lowest common ancestor (LCA), inverting tree.",
+      "hi": "Root se leaf tak ka sum, tree ki maximum depth/diameter, BST check karna, ya lowest common ancestor dhoondhna."
+    },
+    "triggerKeywords": [
+      "TreeNode* root",
+      "max depth",
+      "path sum",
+      "invert tree",
+      "lowest common ancestor",
+      "diameter of tree"
+    ],
+    "codeClues": {
+      "en": "if (!root) return 0; int left = dfs(root->left); int right = dfs(root->right); return 1 + max(left, right);",
+      "hi": "Base case: if (root == null) return 0; left aur right subtrees ko recursively solve karke current node ka result nikalte hain."
+    },
+    "mentalModel": "       [ 10 ]\n       /    \\\n    [ 5 ]   [ -3 ]\n    /   \\       \\\n  [ 3 ] [ 2 ]   [ 11 ]\nDFS dives deep down one branch before backtracking to the parent.",
+    "pitfalls": {
+      "en": "Forgetting the null check base case causing segmentation fault / crash, or confusing BST property (BST requires ALL left < root < ALL right, not just immediate children).",
+      "hi": "BST validation mein sirf immediate bacchon ko compare karna jabki poora left subtree chhota aur right subtree bada hona chahiye."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 104",
+        "title": "Maximum Depth of Binary Tree",
+        "diff": "Easy"
+      },
+      {
+        "num": "LC 236",
+        "title": "Lowest Common Ancestor",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 543",
+        "title": "Diameter of Binary Tree",
+        "diff": "Easy"
+      },
+      {
+        "num": "LC 98",
+        "title": "Validate Binary Search Tree",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "def maxDepth(root) -> int:\n    if not root:\n        return 0\n    return 1 + max(maxDepth(root.left), maxDepth(root.right))",
+      "cpp": "int maxDepth(TreeNode* root) {\n    if (!root) return 0;\n    return 1 + max(maxDepth(root->left), maxDepth(root->right));\n}",
+      "java": "public int maxDepth(TreeNode root) {\n    if (root == null) return 0;\n    return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));\n}",
+      "c": "int maxDepth(struct TreeNode* root) {\n    if (root == NULL) return 0;\n    int left = maxDepth(root->left);\n    int right = maxDepth(root->right);\n    return 1 + (left > right ? left : right);\n}",
+      "javascript": "function maxDepth(root) {\n    if (!root) return 0;\n    return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));\n}"
+    },
+    "templateKey": "tree_dfs"
+  },
+  {
+    "id": "graph_bfs_shortest",
+    "category": "graph",
+    "emoji": "\ud83d\udd78\ufe0f",
+    "title": {
+      "en": "Graph BFS (Shortest Unweighted Path & Layer Expansion)",
+      "hi": "Graph BFS (Layer-by-Layer Shortest Path)"
+    },
+    "badge": {
+      "en": "Queue & Visited Set",
+      "hi": "Layer-by-Layer Waves"
+    },
+    "timeComplexity": "O(V + E) Time",
+    "spaceComplexity": "O(V) Queue Space",
+    "whenToUse": {
+      "en": "Finding the guaranteed shortest path in unweighted graphs or grids, level-by-level spreading (Rotting Oranges), Word Ladder transformation steps.",
+      "hi": "Unweighted graph ya grid mein sabse chhota rasta dhoondhna, multi-source spreading (jaise Rotting Oranges) ya Word Ladder."
+    },
+    "triggerKeywords": [
+      "Shortest path unweighted",
+      "rotting oranges",
+      "word ladder",
+      "01 matrix",
+      "shortest path in binary matrix",
+      "level by level"
+    ],
+    "codeClues": {
+      "en": "queue<int> q; q.push(start); visited[start] = true; int steps = 0; while (!q.empty()) { int sz = q.size(); while (sz--) { ... q.push(neighbor); } steps++; }",
+      "hi": "Queue mein start node daalo; har level par 'sz = q.size()' iterate karo jisse exact number of steps milte hain."
+    },
+    "mentalModel": "Source [ S ] \u2500\u2500(Layer 1)\u2500\u2500\u25b6 [ A, B ] \u2500\u2500(Layer 2)\u2500\u2500\u25b6 [ C, D, E ]\nExpands like ripples in water. The first time target is reached is GUARANTEED shortest.",
+    "pitfalls": {
+      "en": "Marking nodes as visited when popping from queue instead of when pushing. Always mark visited immediately upon pushing into queue to avoid redundant duplicate entries.",
+      "hi": "Pop karte waqt visited mark karna. Node ko queue mein daalte hi turant visited mark karein taaki queue overflow na ho."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 994",
+        "title": "Rotting Oranges (Multi-source BFS)",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 127",
+        "title": "Word Ladder",
+        "diff": "Hard"
+      },
+      {
+        "num": "LC 1091",
+        "title": "Shortest Path in Binary Matrix",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 542",
+        "title": "01 Matrix",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "from collections import deque\n\ndef orangesRotting(grid: list[list[int]]) -> int:\n    R, C = len(grid), len(grid[0])\n    q = deque()\n    fresh = 0\n    for r in range(R):\n        for c in range(C):\n            if grid[r][c] == 2: q.append((r, c))\n            elif grid[r][c] == 1: fresh += 1\n    minutes = 0\n    while q and fresh > 0:\n        for _ in range(len(q)):\n            r, c = q.popleft()\n            for dr, dc in [(-1,0),(1,0),(0,-1),(0,1)]:\n                nr, nc = r + dr, c + dc\n                if 0 <= nr < R and 0 <= nc < C and grid[nr][nc] == 1:\n                    grid[nr][nc] = 2\n                    fresh -= 1\n                    q.append((nr, nc))\n        minutes += 1\n    return minutes if fresh == 0 else -1",
+      "cpp": "int orangesRotting(vector<vector<int>>& grid) {\n    int R = grid.size(), C = grid[0].size(), fresh = 0;\n    queue<pair<int,int>> q;\n    for (int r = 0; r < R; r++)\n        for (int c = 0; c < C; c++) {\n            if (grid[r][c] == 2) q.push({r, c});\n            else if (grid[r][c] == 1) fresh++;\n        }\n    int minutes = 0;\n    int dirs[4][2] = {{-1,0},{1,0},{0,-1},{0,1}};\n    while (!q.empty() && fresh > 0) {\n        int sz = q.size();\n        while (sz--) {\n            auto [r, c] = q.front(); q.pop();\n            for (auto& d : dirs) {\n                int nr = r + d[0], nc = c + d[1];\n                if (nr >= 0 && nr < R && nc >= 0 && nc < C && grid[nr][nc] == 1) {\n                    grid[nr][nc] = 2; fresh--;\n                    q.push({nr, nc});\n                }\n            }\n        }\n        minutes++;\n    }\n    return fresh == 0 ? minutes : -1;\n}",
+      "java": "public int orangesRotting(int[][] grid) {\n    int R = grid.length, C = grid[0].length, fresh = 0;\n    Queue<int[]> q = new LinkedList<>();\n    for (int r = 0; r < R; r++)\n        for (int c = 0; c < C; c++) {\n            if (grid[r][c] == 2) q.offer(new int[]{r, c});\n            else if (grid[r][c] == 1) fresh++;\n        }\n    int minutes = 0;\n    int[][] dirs = {{-1,0},{1,0},{0,-1},{0,1}};\n    while (!q.isEmpty() && fresh > 0) {\n        int sz = q.size();\n        while (sz-- > 0) {\n            int[] curr = q.poll();\n            for (int[] d : dirs) {\n                int nr = curr[0] + d[0], nc = curr[1] + d[1];\n                if (nr >= 0 && nr < R && nc >= 0 && nc < C && grid[nr][nc] == 1) {\n                    grid[nr][nc] = 2; fresh--;\n                    q.offer(new int[]{nr, nc});\n                }\n            }\n        }\n        minutes++;\n    }\n    return fresh == 0 ? minutes : -1;\n}",
+      "c": "// Multi-source BFS in C using circular array queue\nint orangesRotting(int** grid, int R, int* gridColSize) {\n    int C = gridColSize[0], fresh = 0;\n    int q[R * C][2], head = 0, tail = 0;\n    for (int r = 0; r < R; r++)\n        for (int c = 0; c < C; c++) {\n            if (grid[r][c] == 2) { q[tail][0] = r; q[tail++][1] = c; }\n            else if (grid[r][c] == 1) fresh++;\n        }\n    int minutes = 0, dirs[4][2] = {{-1,0},{1,0},{0,-1},{0,1}};\n    while (head < tail && fresh > 0) {\n        int sz = tail - head;\n        while (sz--) {\n            int r = q[head][0], c = q[head++][1];\n            for (int i = 0; i < 4; i++) {\n                int nr = r + dirs[i][0], nc = c + dirs[i][1];\n                if (nr >= 0 && nr < R && nc >= 0 && nc < C && grid[nr][nc] == 1) {\n                    grid[nr][nc] = 2; fresh--;\n                    q[tail][0] = nr; q[tail++][1] = nc;\n                }\n            }\n        }\n        minutes++;\n    }\n    return fresh == 0 ? minutes : -1;\n}",
+      "javascript": "function orangesRotting(grid) {\n    const R = grid.length, C = grid[0].length;\n    let fresh = 0, q = [];\n    for (let r = 0; r < R; r++)\n        for (let c = 0; c < C; c++) {\n            if (grid[r][c] === 2) q.push([r, c]);\n            else if (grid[r][c] === 1) fresh++;\n        }\n    let minutes = 0;\n    const dirs = [[-1,0],[1,0],[0,-1],[0,1]];\n    while (q.length && fresh > 0) {\n        const nextQ = [];\n        for (const [r, c] of q) {\n            for (const [dr, dc] of dirs) {\n                const nr = r + dr, nc = c + dc;\n                if (nr >= 0 && nr < R && nc >= 0 && nc < C && grid[nr][nc] === 1) {\n                    grid[nr][nc] = 2; fresh--;\n                    nextQ.push([nr, nc]);\n                }\n            }\n        }\n        q = nextQ;\n        minutes++;\n    }\n    return fresh === 0 ? minutes : -1;\n}"
+    },
+    "templateKey": "graph_bfs"
+  },
+  {
+    "id": "dijkstra_min_heap",
+    "category": "graph",
+    "emoji": "\ud83e\udded",
+    "title": {
+      "en": "Dijkstra's Algorithm (Weighted Shortest Path)",
+      "hi": "Dijkstra's Algorithm (Weighted Shortest Path)"
+    },
+    "badge": {
+      "en": "Min-Heap / Priority Queue",
+      "hi": "Greedy Edge Relaxation"
+    },
+    "timeComplexity": "O((V + E) log V)",
+    "spaceComplexity": "O(V + E) Space",
+    "whenToUse": {
+      "en": "Shortest travel time or minimum weight path on graphs with non-negative edge weights (Network Delay Time, Cheapest Flights, Path with Minimum Effort).",
+      "hi": "Weighted graph mein sabse kam cost/time wala rasta dhoondhna jab edges non-negative hon (Network Delay Time)."
+    },
+    "triggerKeywords": [
+      "Weighted graph",
+      "non-negative weights",
+      "priority_queue",
+      "min-heap",
+      "network delay time",
+      "cheapest flights"
+    ],
+    "codeClues": {
+      "en": "priority_queue<pair<int,int>, vector<pair<int,int>>, greater<>> pq; pq.push({0, start}); while (!pq.empty()) { auto [d, u] = pq.top(); pq.pop(); if (d > dist[u]) continue; ... }",
+      "hi": "Priority queue se har step par sabse kam distance wala node pop karte hain; agar d > dist[u] ho toh skip karte hain."
+    },
+    "mentalModel": "Priority Queue extracts the closest unvisited vertex, relaxing all outgoing edges:\nif (dist[u] + weight < dist[v]) { dist[v] = dist[u] + weight; pq.push({dist[v], v}); }",
+    "pitfalls": {
+      "en": "Using standard queue instead of priority_queue on weighted graphs, or forgetting 'if (d > dist[u]) continue;' check causing TLE on dense graphs.",
+      "hi": "Weighted graph par normal queue use karna, ya 'd > dist[u]' check bhool jana jisse TLE (Time Limit Exceeded) ho jata hai."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 743",
+        "title": "Network Delay Time",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 1631",
+        "title": "Path With Minimum Effort",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 787",
+        "title": "Cheapest Flights Within K Stops",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 1514",
+        "title": "Path with Maximum Probability",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "import heapq\n\ndef networkDelayTime(times: list[list[int]], n: int, k: int) -> int:\n    adj = {i: [] for i in range(1, n + 1)}\n    for u, v, w in times: adj[u].append((v, w))\n    pq = [(0, k)]\n    dist = {}\n    while pq:\n        d, u = heapq.heappop(pq)\n        if u in dist: continue\n        dist[u] = d\n        for v, w in adj[u]:\n            if v not in dist:\n                heapq.heappush(pq, (d + w, v))\n    return max(dist.values()) if len(dist) == n else -1",
+      "cpp": "int networkDelayTime(vector<vector<int>>& times, int n, int k) {\n    vector<vector<pair<int,int>>> adj(n + 1);\n    for (auto& t : times) adj[t[0]].push_back({t[1], t[2]});\n    priority_queue<pair<int,int>, vector<pair<int,int>>, greater<>> pq;\n    vector<int> dist(n + 1, 1e9);\n    dist[k] = 0; pq.push({0, k});\n    while (!pq.empty()) {\n        auto [d, u] = pq.top(); pq.pop();\n        if (d > dist[u]) continue;\n        for (auto& [v, w] : adj[u]) {\n            if (d + w < dist[v]) {\n                dist[v] = d + w;\n                pq.push({dist[v], v});\n            }\n        }\n    }\n    int ans = 0;\n    for (int i = 1; i <= n; i++) ans = max(ans, dist[i]);\n    return ans == 1e9 ? -1 : ans;\n}",
+      "java": "public int networkDelayTime(int[][] times, int n, int k) {\n    Map<Integer, List<int[]>> adj = new HashMap<>();\n    for (int[] t : times) adj.computeIfAbsent(t[0], x -> new ArrayList<>()).add(new int[]{t[1], t[2]});\n    PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[0] - b[0]);\n    int[] dist = new int[n + 1];\n    Arrays.fill(dist, Integer.MAX_VALUE);\n    dist[k] = 0; pq.offer(new int[]{0, k});\n    while (!pq.isEmpty()) {\n        int[] top = pq.poll();\n        int d = top[0], u = top[1];\n        if (d > dist[u]) continue;\n        if (!adj.containsKey(u)) continue;\n        for (int[] edge : adj.get(u)) {\n            int v = edge[0], w = edge[1];\n            if (d + w < dist[v]) {\n                dist[v] = d + w;\n                pq.offer(new int[]{dist[v], v});\n            }\n        }\n    }\n    int maxDist = 0;\n    for (int i = 1; i <= n; i++) maxDist = Math.max(maxDist, dist[i]);\n    return maxDist == Integer.MAX_VALUE ? -1 : maxDist;\n}",
+      "c": "// Dijkstra with min-heap on fixed vertex network\nint networkDelayTime(int** times, int timesSize, int* timesColSize, int n, int k) {\n    int dist[n + 1];\n    int visited[n + 1];\n    for (int i = 1; i <= n; i++) { dist[i] = 1e9; visited[i] = 0; }\n    dist[k] = 0;\n    for (int iter = 0; iter < n; iter++) {\n        int u = -1, minD = 1e9;\n        for (int i = 1; i <= n; i++) {\n            if (!visited[i] && dist[i] < minD) { minD = dist[i]; u = i; }\n        }\n        if (u == -1 || minD == 1e9) break;\n        visited[u] = 1;\n        for (int i = 0; i < timesSize; i++) {\n            if (times[i][0] == u) {\n                int v = times[i][1], w = times[i][2];\n                if (dist[u] + w < dist[v]) dist[v] = dist[u] + w;\n            }\n        }\n    }\n    int maxD = 0;\n    for (int i = 1; i <= n; i++) { if (dist[i] > maxD) maxD = dist[i]; }\n    return maxD == 1e9 ? -1 : maxD;\n}",
+      "javascript": "function networkDelayTime(times, n, k) {\n    const adj = Array.from({ length: n + 1 }, () => []);\n    for (const [u, v, w] of times) adj[u].push([v, w]);\n    const dist = new Array(n + 1).fill(Infinity);\n    dist[k] = 0;\n    const pq = [[0, k]];\n    while (pq.length) {\n        pq.sort((a, b) => a[0] - b[0]);\n        const [d, u] = pq.shift();\n        if (d > dist[u]) continue;\n        for (const [v, w] of adj[u]) {\n            if (d + w < dist[v]) {\n                dist[v] = d + w;\n                pq.push([dist[v], v]);\n            }\n        }\n    }\n    const maxDist = Math.max(...dist.slice(1));\n    return maxDist === Infinity ? -1 : maxDist;\n}"
+    },
+    "templateKey": "graph_bfs"
+  },
+  {
+    "id": "knapsack_dp_01",
+    "category": "dp",
+    "emoji": "\ud83c\udf92",
+    "title": {
+      "en": "0/1 Knapsack & Subset Sum DP (Pick vs Skip)",
+      "hi": "0/1 Knapsack & Subset Sum DP (Chuno ya Chhodo)"
+    },
+    "badge": {
+      "en": "Bounded Item Selection",
+      "hi": "Single Use Decisions"
+    },
+    "timeComplexity": "O(N * W) Time",
+    "spaceComplexity": "O(W) 1D Rolling Array",
+    "whenToUse": {
+      "en": "Making independent binary choices (take item or leave item) under capacity/weight constraints: Partition Equal Subset Sum, Target Sum, 0/1 Knapsack.",
+      "hi": "Har item ko sirf ek baar use kar sakte hain (chuno ya chhodo) aur total capacity/sum match karni ho."
+    },
+    "triggerKeywords": [
+      "0/1 Knapsack",
+      "subset sum",
+      "partition equal subset sum",
+      "target sum",
+      "each item once",
+      "maximize value with weight limit"
+    ],
+    "codeClues": {
+      "en": "for (int i = 0; i < n; i++) { for (int w = W; w >= wt[i]; w--) { dp[w] = max(dp[w], val[i] + dp[w - wt[i]]); } }",
+      "hi": "1D space optimization mein weight loop peeche se (w = W se wt[i] tak) chalta hai taaki ek hi item dobara pick na ho."
+    },
+    "mentalModel": "State DP[w] = maximum value obtainable with capacity w.\nTransition: DP[w] = max(DP[w] (skip), val[i] + DP[w - wt[i]] (pick)).",
+    "pitfalls": {
+      "en": "Iterating the inner weight loop forwards (w = wt[i] to W). Forward iteration turns 0/1 knapsack into UNBOUNDED knapsack (reuses same item multiple times). Backward iteration guarantees each item is used at most once.",
+      "hi": "Weight loop ko aage se (0 se W) iterate karna. Aisa karne se same item baar-baar pick ho jata hai (Unbounded Knapsack ban jata hai)."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 416",
+        "title": "Partition Equal Subset Sum",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 494",
+        "title": "Target Sum",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 1049",
+        "title": "Last Stone Weight II",
+        "diff": "Medium"
+      },
+      {
+        "num": "GFG",
+        "title": "0/1 Knapsack Problem",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "def canPartition(nums: list[int]) -> bool:\n    total = sum(nums)\n    if total % 2 != 0: return False\n    target = total // 2\n    dp = [False] * (target + 1)\n    dp[0] = True\n    for x in nums:\n        for w in range(target, x - 1, -1):\n            dp[w] = dp[w] or dp[w - x]\n    return dp[target]",
+      "cpp": "bool canPartition(vector<int>& nums) {\n    int total = 0;\n    for (int x : nums) total += x;\n    if (total % 2 != 0) return false;\n    int target = total / 2;\n    vector<bool> dp(target + 1, false);\n    dp[0] = true;\n    for (int x : nums) {\n        for (int w = target; w >= x; w--) {\n            dp[w] = dp[w] || dp[w - x];\n        }\n    }\n    return dp[target];\n}",
+      "java": "public boolean canPartition(int[] nums) {\n    int total = 0;\n    for (int x : nums) total += x;\n    if (total % 2 != 0) return false;\n    int target = total / 2;\n    boolean[] dp = new boolean[target + 1];\n    dp[0] = true;\n    for (int x : nums) {\n        for (int w = target; w >= x; w--) {\n            dp[w] = dp[w] || dp[w - x];\n        }\n    }\n    return dp[target];\n}",
+      "c": "bool canPartition(int* nums, int n) {\n    int total = 0;\n    for (int i = 0; i < n; i++) total += nums[i];\n    if (total % 2 != 0) return false;\n    int target = total / 2;\n    bool dp[target + 1];\n    memset(dp, 0, sizeof(dp));\n    dp[0] = true;\n    for (int i = 0; i < n; i++) {\n        for (int w = target; w >= nums[i]; w--) {\n            dp[w] = dp[w] || dp[w - nums[i]];\n        }\n    }\n    return dp[target];\n}",
+      "javascript": "function canPartition(nums) {\n    const total = nums.reduce((a, b) => a + b, 0);\n    if (total % 2 !== 0) return false;\n    const target = total / 2;\n    const dp = new Array(target + 1).fill(false);\n    dp[0] = true;\n    for (const x of nums) {\n        for (let w = target; w >= x; w--) {\n            dp[w] = dp[w] || dp[w - x];\n        }\n    }\n    return dp[target];\n}"
+    },
+    "templateKey": "knapsack_dp"
+  },
+  {
+    "id": "unbounded_knapsack_coin",
+    "category": "dp",
+    "emoji": "\ud83e\ude99",
+    "title": {
+      "en": "Unbounded Knapsack & Coin Change DP",
+      "hi": "Unbounded Knapsack & Coin Change DP (Infinite Items)"
+    },
+    "badge": {
+      "en": "Infinite Supply DP",
+      "hi": "Multiple Uses per Coin"
+    },
+    "timeComplexity": "O(N * Amount) Time",
+    "spaceComplexity": "O(Amount) Space",
+    "whenToUse": {
+      "en": "When items/coins can be used an unlimited number of times to reach an exact target amount: Coin Change (minimum coins), Coin Change II (number of combinations).",
+      "hi": "Jab har coin/item ko baar-baar (infinite times) use kar sakte hon aur target sum banana ho."
+    },
+    "triggerKeywords": [
+      "Coin change",
+      "unlimited supply",
+      "infinite coins",
+      "minimum coins to make amount",
+      "combination sum IV"
+    ],
+    "codeClues": {
+      "en": "for (int coin : coins) { for (int w = coin; w <= amount; w++) { dp[w] = min(dp[w], 1 + dp[w - coin]); } }",
+      "hi": "Inner loop FORWARD chalta hai (w = coin se amount tak), kyunki ek hi coin ko dobara reuse karne ki ijazat hoti hai."
+    },
+    "mentalModel": "Iterating forwards allows the current coin to build upon previous uses of ITSELF:\nDP[w] = min(DP[w], 1 + DP[w - coin]).",
+    "pitfalls": {
+      "en": "Confusing combinations vs permutations: outer loop coins + inner loop amount produces COMBINATIONS. Outer loop amount + inner loop coins produces PERMUTATIONS.",
+      "hi": "Combinations aur permutations mix karna: agar outer loop coins ka hai toh unique sets bante hain; agar outer loop amount ka ho toh alag order permutations ban jaate hain."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 322",
+        "title": "Coin Change (Min Coins)",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 518",
+        "title": "Coin Change II (Total Ways)",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 279",
+        "title": "Perfect Squares",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 377",
+        "title": "Combination Sum IV",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "def coinChange(coins: list[int], amount: int) -> int:\n    dp = [float('inf')] * (amount + 1)\n    dp[0] = 0\n    for coin in coins:\n        for w in range(coin, amount + 1):\n            dp[w] = min(dp[w], 1 + dp[w - coin])\n    return dp[amount] if dp[amount] != float('inf') else -1",
+      "cpp": "int coinChange(vector<int>& coins, int amount) {\n    vector<int> dp(amount + 1, 1e9);\n    dp[0] = 0;\n    for (int coin : coins) {\n        for (int w = coin; w <= amount; w++) {\n            dp[w] = min(dp[w], 1 + dp[w - coin]);\n        }\n    }\n    return dp[amount] >= 1e9 ? -1 : dp[amount];\n}",
+      "java": "public int coinChange(int[] coins, int amount) {\n    int[] dp = new int[amount + 1];\n    Arrays.fill(dp, 100000000);\n    dp[0] = 0;\n    for (int coin : coins) {\n        for (int w = coin; w <= amount; w++) {\n            dp[w] = Math.min(dp[w], 1 + dp[w - coin]);\n        }\n    }\n    return dp[amount] >= 100000000 ? -1 : dp[amount];\n}",
+      "c": "int coinChange(int* coins, int n, int amount) {\n    int dp[amount + 1];\n    for (int i = 1; i <= amount; i++) dp[i] = 1e9;\n    dp[0] = 0;\n    for (int i = 0; i < n; i++) {\n        int coin = coins[i];\n        for (int w = coin; w <= amount; w++) {\n            if (1 + dp[w - coin] < dp[w]) dp[w] = 1 + dp[w - coin];\n        }\n    }\n    return dp[amount] >= 1e9 ? -1 : dp[amount];\n}",
+      "javascript": "function coinChange(coins, amount) {\n    const dp = new Array(amount + 1).fill(Infinity);\n    dp[0] = 0;\n    for (const coin of coins) {\n        for (let w = coin; w <= amount; w++) {\n            dp[w] = Math.min(dp[w], 1 + dp[w - coin]);\n        }\n    }\n    return dp[amount] === Infinity ? -1 : dp[amount];\n}"
+    },
+    "templateKey": "knapsack_dp"
+  },
+  {
+    "id": "lcs_edit_distance",
+    "category": "dp",
+    "emoji": "\ud83d\udcdd",
+    "title": {
+      "en": "Longest Common Subsequence & Edit Distance",
+      "hi": "Longest Common Subsequence & Edit Distance"
+    },
+    "badge": {
+      "en": "2D String DP",
+      "hi": "String Matrix Transitions"
+    },
+    "timeComplexity": "O(N * M) Time",
+    "spaceComplexity": "O(N * M) / O(M) Space",
+    "whenToUse": {
+      "en": "Comparing two strings: Longest Common Subsequence (LCS), Minimum Edit Distance (Insert, Delete, Replace), Shortest Common Supersequence.",
+      "hi": "Do strings ko compare karna: kitne characters common hain, ya ek string ko doosri mein badalne ke liye minimum steps."
+    },
+    "triggerKeywords": [
+      "Longest common subsequence",
+      "edit distance",
+      "min insertions to palindrome",
+      "delete operation for two strings",
+      "two strings DP"
+    ],
+    "codeClues": {
+      "en": "if (s1[i-1] == s2[j-1]) dp[i][j] = 1 + dp[i-1][j-1]; else dp[i][j] = max(dp[i-1][j], dp[i][j-1]);",
+      "hi": "Agar characters match karein toh diagonal (1 + dp[i-1][j-1]), warna max(top, left)."
+    },
+    "mentalModel": "Matrix cell DP[i][j] compares prefixes s1[0..i] and s2[0..j].\nMatch: diagonal + 1. Mismatch: take max of deleting from s1 or deleting from s2.",
+    "pitfalls": {
+      "en": "Off-by-one errors with 1-indexed DP table vs 0-indexed strings (s1[i-1] corresponds to row i).",
+      "hi": "DP table 1-based hoti hai jabki strings 0-based hoti hain; s1[i-1] aur s2[j-1] access karna zaroori hai."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 1143",
+        "title": "Longest Common Subsequence",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 72",
+        "title": "Edit Distance",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 583",
+        "title": "Delete Operation for Two Strings",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 712",
+        "title": "Minimum ASCII Delete Sum",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "def longestCommonSubsequence(text1: str, text2: str) -> int:\n    m, n = len(text1), len(text2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if text1[i-1] == text2[j-1]:\n                dp[i][j] = 1 + dp[i-1][j-1]\n            else:\n                dp[i][j] = max(dp[i-1][j], dp[i][j-1])\n    return dp[m][n]",
+      "cpp": "int longestCommonSubsequence(string text1, string text2) {\n    int m = text1.length(), n = text2.length();\n    vector<vector<int>> dp(m + 1, vector<int>(n + 1, 0));\n    for (int i = 1; i <= m; i++) {\n        for (int j = 1; j <= n; j++) {\n            if (text1[i-1] == text2[j-1]) dp[i][j] = 1 + dp[i-1][j-1];\n            else dp[i][j] = max(dp[i-1][j], dp[i][j-1]);\n        }\n    }\n    return dp[m][n];\n}",
+      "java": "public int longestCommonSubsequence(String text1, String text2) {\n    int m = text1.length(), n = text2.length();\n    int[][] dp = new int[m + 1][n + 1];\n    for (int i = 1; i <= m; i++) {\n        for (int j = 1; j <= n; j++) {\n            if (text1.charAt(i-1) == text2.charAt(j-1)) dp[i][j] = 1 + dp[i-1][j-1];\n            else dp[i][j] = Math.max(dp[i-1][j], dp[i][j-1]);\n        }\n    }\n    return dp[m][n];\n}",
+      "c": "int longestCommonSubsequence(char* text1, char* text2) {\n    int m = strlen(text1), n = strlen(text2);\n    int dp[m + 1][n + 1];\n    memset(dp, 0, sizeof(dp));\n    for (int i = 1; i <= m; i++) {\n        for (int j = 1; j <= n; j++) {\n            if (text1[i-1] == text2[j-1]) dp[i][j] = 1 + dp[i-1][j-1];\n            else dp[i][j] = dp[i-1][j] > dp[i][j-1] ? dp[i-1][j] : dp[i][j-1];\n        }\n    }\n    return dp[m][n];\n}",
+      "javascript": "function longestCommonSubsequence(text1, text2) {\n    const m = text1.length, n = text2.length;\n    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));\n    for (let i = 1; i <= m; i++) {\n        for (let j = 1; j <= n; j++) {\n            if (text1[i-1] === text2[j-1]) dp[i][j] = 1 + dp[i-1][j-1];\n            else dp[i][j] = Math.max(dp[i-1][j], dp[i][j-1]);\n        }\n    }\n    return dp[m][n];\n}"
+    },
+    "templateKey": "knapsack_dp"
+  },
+  {
+    "id": "intervals_greedy",
+    "category": "intervals",
+    "emoji": "\ud83d\udccf",
+    "title": {
+      "en": "Intervals & Sweep-Line (Merge, Meeting Rooms)",
+      "hi": "Intervals & Sweep-Line (Merge Intervals)"
+    },
+    "badge": {
+      "en": "Sorting by Start Time",
+      "hi": "Greedy Collision Check"
+    },
+    "timeComplexity": "O(N log N) Time",
+    "spaceComplexity": "O(N) Output Space",
+    "whenToUse": {
+      "en": "Overlapping time ranges, room scheduling (Meeting Rooms), finding non-overlapping subsets, merging calendar events.",
+      "hi": "Time slots merge karna, meeting rooms ki ginti, overlapping time periods check karna."
+    },
+    "triggerKeywords": [
+      "Merge intervals",
+      "meeting rooms",
+      "non-overlapping intervals",
+      "insert interval",
+      "schedule conflicting events"
+    ],
+    "codeClues": {
+      "en": "sort(intervals.begin(), intervals.end()); for (auto& iv : intervals) { if (res.empty() || iv[0] > res.back()[1]) res.push_back(iv); else res.back()[1] = max(res.back()[1], iv[1]); }",
+      "hi": "Pehle intervals ko start time se sort karo. Agar agla start pichle end se chhota hai toh dono overlap karte hain (merge)."
+    },
+    "mentalModel": "Event A: [\u2500\u2500\u2500\u2500\u2500\u2500\u2500]\nEvent B:     [\u2500\u2500\u2500\u2500\u2500\u2500\u2500]  \u2794  Merged: [\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500]\nEvent C:                  [\u2500\u2500\u2500\u2500] (No overlap, start new)",
+    "pitfalls": {
+      "en": "Sorting by end time when merging (merge intervals MUST sort by start time; greedy non-overlapping selection sorts by end time).",
+      "hi": "Merge intervals mein end time se sort karna. Merge karne ke liye start time se sort karna zaroori hai."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 56",
+        "title": "Merge Intervals",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 435",
+        "title": "Non-overlapping Intervals",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 252",
+        "title": "Meeting Rooms",
+        "diff": "Easy"
+      },
+      {
+        "num": "LC 253",
+        "title": "Meeting Rooms II (Min Rooms)",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "def merge(intervals: list[list[int]]) -> list[list[int]]:\n    intervals.sort(key=lambda x: x[0])\n    merged = []\n    for iv in intervals:\n        if not merged or iv[0] > merged[-1][1]:\n            merged.append(iv)\n        else:\n            merged[-1][1] = max(merged[-1][1], iv[1])\n    return merged",
+      "cpp": "vector<vector<int>> merge(vector<vector<int>>& intervals) {\n    sort(intervals.begin(), intervals.end());\n    vector<vector<int>> merged;\n    for (auto& iv : intervals) {\n        if (merged.empty() || iv[0] > merged.back()[1])\n            merged.push_back(iv);\n        else\n            merged.back()[1] = max(merged.back()[1], iv[1]);\n    }\n    return merged;\n}",
+      "java": "public int[][] merge(int[][] intervals) {\n    Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));\n    List<int[]> merged = new ArrayList<>();\n    for (int[] iv : intervals) {\n        if (merged.isEmpty() || iv[0] > merged.get(merged.size() - 1)[1]) {\n            merged.add(iv);\n        } else {\n            merged.get(merged.size() - 1)[1] = Math.max(merged.get(merged.size() - 1)[1], iv[1]);\n        }\n    }\n    return merged.toArray(new int[merged.size()][]);\n}",
+      "c": "// qsort intervals by start time\nint cmp(const void* a, const void* b) {\n    int* ia = *(int**)a; int* ib = *(int**)b;\n    return ia[0] - ib[0];\n}\nint** merge(int** intervals, int n, int* colSize, int* returnSize, int** returnColSizes) {\n    qsort(intervals, n, sizeof(int*), cmp);\n    int** res = (int**)malloc(n * sizeof(int*));\n    int count = 0;\n    for (int i = 0; i < n; i++) {\n        if (count == 0 || intervals[i][0] > res[count - 1][1]) {\n            res[count] = (int*)malloc(2 * sizeof(int));\n            res[count][0] = intervals[i][0]; res[count][1] = intervals[i][1];\n            count++;\n        } else {\n            if (intervals[i][1] > res[count - 1][1]) res[count - 1][1] = intervals[i][1];\n        }\n    }\n    *returnSize = count;\n    *returnColSizes = (int*)malloc(count * sizeof(int));\n    for (int i = 0; i < count; i++) (*returnColSizes)[i] = 2;\n    return res;\n}",
+      "javascript": "function merge(intervals) {\n    intervals.sort((a, b) => a[0] - b[0]);\n    const merged = [];\n    for (const iv of intervals) {\n        if (!merged.length || iv[0] > merged[merged.length - 1][1]) {\n            merged.push(iv);\n        } else {\n            merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], iv[1]);\n        }\n    }\n    return merged;\n}"
+    },
+    "templateKey": "sliding_window"
+  },
+  {
+    "id": "bit_manipulation_tricks",
+    "category": "bits",
+    "emoji": "\ud83d\udca1",
+    "title": {
+      "en": "Bit Manipulation Hacks (XOR, Kernighan's Bit Trick)",
+      "hi": "Bit Manipulation Hacks (XOR aur Binary Tricks)"
+    },
+    "badge": {
+      "en": "O(1) Bitwise Operations",
+      "hi": "No Extra Space"
+    },
+    "timeComplexity": "O(1) or O(Bits) Time",
+    "spaceComplexity": "O(1) Strictly Constant",
+    "whenToUse": {
+      "en": "Single unique number among pairs (XOR cancellation x^x = 0), counting set bits (Kernighan n & (n-1)), checking power of 2 (n & (n-1) == 0), bitmasking subsets.",
+      "hi": "Jodi ke beech akela number dhoondhna (XOR cancellation), number of 1-bits ginna, 2 ki power check karna, ya bitmask lagana."
+    },
+    "triggerKeywords": [
+      "Single number",
+      "number of 1 bits",
+      "power of two",
+      "counting bits",
+      "bitwise AND / XOR",
+      "subsets bitmask"
+    ],
+    "codeClues": {
+      "en": "XOR: int xor_sum = 0; for (int x : nums) xor_sum ^= x;\nKernighan: while (n) { n &= (n - 1); count++; }\nPower of 2: return n > 0 && (n & (n - 1)) == 0;",
+      "hi": "n &= (n - 1) se hamesha sabse rightmost 1-bit 0 ban jaati hai. x ^ x = 0 se sabhi duplicate numbers aapas mein kat jaate hain."
+    },
+    "mentalModel": "XOR cancellation: 4 ^ 1 ^ 2 ^ 1 ^ 2 = 4 ^ (1 ^ 1) ^ (2 ^ 2) = 4 ^ 0 ^ 0 = 4.\nKernighan's trick: 1100 & 1011 = 1000 (clears rightmost 1 bit in 1 operation).",
+    "pitfalls": {
+      "en": "Operator precedence in C/C++/Java: '==' has HIGHER precedence than '&'! Writing '(n & n-1 == 0)' executes 'n & (n-1 == 0)'. ALWAYS use parentheses: '((n & (n - 1)) == 0)'.",
+      "hi": "Precedence bug: '==' bitwise '&' se pehle execute hota hai. Hamesha '((n & (n - 1)) == 0)' parentheses ke saath likhein."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 136",
+        "title": "Single Number (XOR)",
+        "diff": "Easy"
+      },
+      {
+        "num": "LC 191",
+        "title": "Number of 1 Bits (Kernighan)",
+        "diff": "Easy"
+      },
+      {
+        "num": "LC 231",
+        "title": "Power of Two",
+        "diff": "Easy"
+      },
+      {
+        "num": "LC 78",
+        "title": "Subsets (Bitmask Generation)",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "def singleNumber(nums: list[int]) -> int:\n    xor_val = 0\n    for x in nums:\n        xor_val ^= x\n    return xor_val\n\ndef countSetBits(n: int) -> int:\n    count = 0\n    while n:\n        n &= (n - 1)\n        count += 1\n    return count",
+      "cpp": "int singleNumber(vector<int>& nums) {\n    int xorVal = 0;\n    for (int x : nums) xorVal ^= x;\n    return xorVal;\n}\nint hammingWeight(uint32_t n) {\n    int count = 0;\n    while (n) { n &= (n - 1); count++; }\n    return count;\n}",
+      "java": "public int singleNumber(int[] nums) {\n    int xorVal = 0;\n    for (int x : nums) xorVal ^= x;\n    return xorVal;\n}\npublic int hammingWeight(int n) {\n    int count = 0;\n    while (n != 0) { n &= (n - 1); count++; }\n    return count;\n}",
+      "c": "int singleNumber(int* nums, int n) {\n    int xorVal = 0;\n    for (int i = 0; i < n; i++) xorVal ^= nums[i];\n    return xorVal;\n}\nint hammingWeight(unsigned int n) {\n    int count = 0;\n    while (n) { n &= (n - 1); count++; }\n    return count;\n}",
+      "javascript": "function singleNumber(nums) {\n    let xorVal = 0;\n    for (const x of nums) xorVal ^= x;\n    return xorVal;\n}\nfunction hammingWeight(n) {\n    let count = 0;\n    while (n) { n &= (n - 1); count++; }\n    return count;\n}"
+    },
+    "templateKey": "two_sum"
+  },
+  {
+    "id": "backtracking_subsets",
+    "category": "backtracking",
+    "emoji": "\ud83e\udded",
+    "title": {
+      "en": "Backtracking (Subsets, Permutations & Combinations)",
+      "hi": "Backtracking (Subsets & Permutations)"
+    },
+    "badge": {
+      "en": "State Space Exploration",
+      "hi": "Explore, Choose, Unchoose"
+    },
+    "timeComplexity": "O(2^N) or O(N!) Time",
+    "spaceComplexity": "O(N) Recursion Stack",
+    "whenToUse": {
+      "en": "Generating all combinations, subsets, permutations, solving N-Queens, Sudoku, or word search puzzles where invalid paths must be pruned.",
+      "hi": "Sabhi possible combinations ya permutations nikalna, N-Queens problem, Sudoku solver, ya Word Search."
+    },
+    "triggerKeywords": [
+      "All subsets",
+      "all permutations",
+      "combination sum",
+      "n-queens",
+      "word search",
+      "generate all valid parenthesis"
+    ],
+    "codeClues": {
+      "en": "void backtrack(int start, vector<int>& path) { res.push_back(path); for (int i = start; i < n; i++) { path.push_back(nums[i]); backtrack(i + 1, path); path.pop_back(); } }",
+      "hi": "Choose -> Explore -> Unchoose (backtrack). Element add karo, aage call karo, phir pop karke purani state wapas lao."
+    },
+    "mentalModel": "Tree of choices: at each step, make a choice, recurse down. When branch finishes, POP the choice (undo) and try the next sibling choice.",
+    "pitfalls": {
+      "en": "Forgetting to undo the choice (pop_back / remove) after recursive call returns, corrupting the shared state for sibling branches.",
+      "hi": "Recursive call ke baad choice ko undo (pop) karna bhool jana, jisse aage ke branches kharab ho jaate hain."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 78",
+        "title": "Subsets",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 46",
+        "title": "Permutations",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 39",
+        "title": "Combination Sum",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 51",
+        "title": "N-Queens",
+        "diff": "Hard"
+      }
+    ],
+    "codeSnippets": {
+      "python": "def subsets(nums: list[int]) -> list[list[int]]:\n    res = []\n    def backtrack(start: int, path: list[int]):\n        res.append(list(path))\n        for i in range(start, len(nums)):\n            path.append(nums[i])\n            backtrack(i + 1, path)\n            path.pop()\n    backtrack(0, [])\n    return res",
+      "cpp": "vector<vector<int>> subsets(vector<int>& nums) {\n    vector<vector<int>> res;\n    vector<int> path;\n    auto backtrack = [&](auto& self, int start) -> void {\n        res.push_back(path);\n        for (int i = start; i < nums.size(); i++) {\n            path.push_back(nums[i]);\n            self(self, i + 1);\n            path.pop_back();\n        }\n    };\n    backtrack(backtrack, 0);\n    return res;\n}",
+      "java": "public List<List<Integer>> subsets(int[] nums) {\n    List<List<Integer>> res = new ArrayList<>();\n    backtrack(0, nums, new ArrayList<>(), res);\n    return res;\n}\nprivate void backtrack(int start, int[] nums, List<Integer> path, List<List<Integer>> res) {\n    res.add(new ArrayList<>(path));\n    for (int i = start; i < nums.length; i++) {\n        path.add(nums[i]);\n        backtrack(i + 1, nums, path, res);\n        path.remove(path.size() - 1);\n    }\n}",
+      "c": "// Backtracking subsets in C using recursion & capacity buffer\nvoid backtrack(int* nums, int n, int start, int* path, int pathLen, int** res, int* returnSize, int* colSizes) {\n    res[*returnSize] = (int*)malloc(pathLen * sizeof(int));\n    memcpy(res[*returnSize], path, pathLen * sizeof(int));\n    colSizes[*returnSize] = pathLen;\n    (*returnSize)++;\n    for (int i = start; i < n; i++) {\n        path[pathLen] = nums[i];\n        backtrack(nums, n, i + 1, path, pathLen + 1, res, returnSize, colSizes);\n    }\n}",
+      "javascript": "function subsets(nums) {\n    const res = [];\n    function backtrack(start, path) {\n        res.push([...path]);\n        for (let i = start; i < nums.length; i++) {\n            path.push(nums[i]);\n            backtrack(i + 1, path);\n            path.pop();\n        }\n    }\n    backtrack(0, []);\n    return res;\n}"
+    },
+    "templateKey": "knapsack_dp"
+  },
+  {
+    "id": "trie_prefix_tree",
+    "category": "backtracking",
+    "emoji": "\ud83c\udf32",
+    "title": {
+      "en": "Trie (Prefix Tree & Word Search)",
+      "hi": "Trie (Prefix Tree & Auto-Complete)"
+    },
+    "badge": {
+      "en": "O(L) Prefix Retrieval",
+      "hi": "26-Way Tree Branches"
+    },
+    "timeComplexity": "O(Length) per Operation",
+    "spaceComplexity": "O(Alphabet * Total Chars)",
+    "whenToUse": {
+      "en": "Searching prefixes, auto-complete dictionaries, spell checkers, finding maximum XOR pair, Word Search II on a Boggle board.",
+      "hi": "Words ka prefix check karna ('startsWith'), auto-complete dictionary, boggle board par words dhoondhna."
+    },
+    "triggerKeywords": [
+      "Implement Trie",
+      "startsWith",
+      "prefix search",
+      "word dictionary",
+      "word search II",
+      "maximum XOR of two numbers"
+    ],
+    "codeClues": {
+      "en": "struct TrieNode { TrieNode* children[26] = {}; bool isEnd = false; };\nvoid insert(string word) { auto node = root; for (char c : word) { if (!node->children[c-'a']) node->children[c-'a'] = new TrieNode(); node = node->children[c-'a']; } node->isEnd = true; }",
+      "hi": "TrieNode mein 26 bacchon ke pointers (children array) hote hain aur ek 'isEnd' flag hota hai jo word khatam hone par true hota hai."
+    },
+    "mentalModel": "Root \u2500\u2500'c'\u2500\u2500\u25b6 [ ] \u2500\u2500'a'\u2500\u2500\u25b6 [ ] \u2500\u2500't'\u2500\u2500\u25b6 [\u2605 isEnd: true (cat)]\n                                  \u2514\u2500\u2500'r'\u2500\u2500\u25b6 [\u2605 isEnd: true (car)]",
+    "pitfalls": {
+      "en": "Confusing 'search(word)' with 'startsWith(prefix)': search requires node->isEnd == true; startsWith only requires node != nullptr.",
+      "hi": "Full word search mein 'isEnd == true' check karna padta hai jabki prefix search mein sirf node exist karna kaafi hai."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 208",
+        "title": "Implement Trie (Prefix Tree)",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 211",
+        "title": "Design Add and Search Words",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 212",
+        "title": "Word Search II",
+        "diff": "Hard"
+      },
+      {
+        "num": "LC 421",
+        "title": "Maximum XOR of Two Numbers",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "class Trie:\n    def __init__(self):\n        self.root = {}\n    def insert(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.setdefault(ch, {})\n        node['#'] = True\n    def search(self, word: str) -> bool:\n        node = self.root\n        for ch in word:\n            if ch not in node: return False\n            node = node[ch]\n        return '#' in node\n    def startsWith(self, prefix: str) -> bool:\n        node = self.root\n        for ch in prefix:\n            if ch not in node: return False\n            node = node[ch]\n        return True",
+      "cpp": "class Trie {\n    struct Node {\n        Node* next[26] = {};\n        bool isEnd = false;\n    } root;\npublic:\n    void insert(string word) {\n        Node* cur = &root;\n        for (char c : word) {\n            if (!cur->next[c - 'a']) cur->next[c - 'a'] = new Node();\n            cur = cur->next[c - 'a'];\n        }\n        cur->isEnd = true;\n    }\n    bool search(string word) {\n        Node* cur = &root;\n        for (char c : word) {\n            if (!cur->next[c - 'a']) return false;\n            cur = cur->next[c - 'a'];\n        }\n        return cur->isEnd;\n    }\n    bool startsWith(string prefix) {\n        Node* cur = &root;\n        for (char c : prefix) {\n            if (!cur->next[c - 'a']) return false;\n            cur = cur->next[c - 'a'];\n        }\n        return true;\n    }\n};",
+      "java": "class Trie {\n    class Node {\n        Node[] next = new Node[26];\n        boolean isEnd = false;\n    }\n    Node root = new Node();\n    public void insert(String word) {\n        Node cur = root;\n        for (char c : word.toCharArray()) {\n            if (cur.next[c - 'a'] == null) cur.next[c - 'a'] = new Node();\n            cur = cur.next[c - 'a'];\n        }\n        cur.isEnd = true;\n    }\n    public boolean search(String word) {\n        Node cur = root;\n        for (char c : word.toCharArray()) {\n            if (cur.next[c - 'a'] == null) return false;\n            cur = cur.next[c - 'a'];\n        }\n        return cur.isEnd;\n    }\n    public boolean startsWith(String prefix) {\n        Node cur = root;\n        for (char c : prefix.toCharArray()) {\n            if (cur.next[c - 'a'] == null) return false;\n            cur = cur.next[c - 'a'];\n        }\n        return true;\n    }\n}",
+      "c": "typedef struct TrieNode {\n    struct TrieNode* next[26];\n    bool isEnd;\n} Trie;\nTrie* trieCreate() {\n    Trie* node = (Trie*)calloc(1, sizeof(Trie));\n    return node;\n}\nvoid trieInsert(Trie* obj, char* word) {\n    Trie* cur = obj;\n    for (int i = 0; word[i]; i++) {\n        int idx = word[i] - 'a';\n        if (!cur->next[idx]) cur->next[idx] = trieCreate();\n        cur = cur->next[idx];\n    }\n    cur->isEnd = true;\n}\nbool trieSearch(Trie* obj, char* word) {\n    Trie* cur = obj;\n    for (int i = 0; word[i]; i++) {\n        int idx = word[i] - 'a';\n        if (!cur->next[idx]) return false;\n        cur = cur->next[idx];\n    }\n    return cur->isEnd;\n}",
+      "javascript": "class Trie {\n    constructor() { this.root = {}; }\n    insert(word) {\n        let cur = this.root;\n        for (const ch of word) {\n            if (!cur[ch]) cur[ch] = {};\n            cur = cur[ch];\n        }\n        cur.isEnd = true;\n    }\n    search(word) {\n        let cur = this.root;\n        for (const ch of word) {\n            if (!cur[ch]) return false;\n            cur = cur[ch];\n        }\n        return !!cur.isEnd;\n    }\n    startsWith(prefix) {\n        let cur = this.root;\n        for (const ch of prefix) {\n            if (!cur[ch]) return false;\n            cur = cur[ch];\n        }\n        return true;\n    }\n}"
+    },
+    "templateKey": "tree_dfs"
+  },
+  {
+    "id": "monotonic_deque_max",
+    "category": "stack",
+    "emoji": "\ud83c\udfa2",
+    "title": {
+      "en": "Monotonic Deque (Sliding Window Maximum)",
+      "hi": "Monotonic Deque (Sliding Window Maximum)"
+    },
+    "badge": {
+      "en": "O(N) Window Extremes",
+      "hi": "Double-Ended Queue"
+    },
+    "timeComplexity": "O(N) Time",
+    "spaceComplexity": "O(K) Deque Space",
+    "whenToUse": {
+      "en": "Finding the maximum or minimum element in every sliding window of size K in strict O(N) linear time (Sliding Window Maximum LC 239).",
+      "hi": "Size K ke har sliding window mein sabse bada ya chhota element O(N) time mein nikalna."
+    },
+    "triggerKeywords": [
+      "Sliding window maximum",
+      "monotonic deque",
+      "window of size K max",
+      "constrained subarray sum"
+    ],
+    "codeClues": {
+      "en": "deque<int> dq; for (int i = 0; i < n; i++) { if (!dq.empty() && dq.front() == i - k) dq.pop_front(); while (!dq.empty() && nums[i] >= nums[dq.back()]) dq.pop_back(); dq.push_back(i); if (i >= k - 1) res.push_back(nums[dq.front()]); }",
+      "hi": "Deque ke front par hamesha window ka maximum index rehta hai; naya number aane par peeche ke chhote numbers ko pop kar dete hain."
+    },
+    "mentalModel": "Deque maintains strictly DECREASING elements. Front = maximum of current window. Outdated indices fall off the front.",
+    "pitfalls": {
+      "en": "Using a max-heap / priority_queue (O(N log K)) instead of a monotonic deque (O(N)). Deque achieves linear time because each index is pushed and popped at most once.",
+      "hi": "Max-heap use karna jo O(N log K) time leta hai. Deque se yeh O(N) linear time mein ho jata hai."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 239",
+        "title": "Sliding Window Maximum",
+        "diff": "Hard"
+      },
+      {
+        "num": "LC 862",
+        "title": "Shortest Subarray with Sum at Least K",
+        "diff": "Hard"
+      },
+      {
+        "num": "LC 1425",
+        "title": "Constrained Subsequence Sum",
+        "diff": "Hard"
+      }
+    ],
+    "codeSnippets": {
+      "python": "from collections import deque\n\ndef maxSlidingWindow(nums: list[int], k: int) -> list[int]:\n    dq = deque()\n    res = []\n    for i, x in enumerate(nums):\n        if dq and dq[0] == i - k:\n            dq.popleft()\n        while dq and nums[dq[-1]] <= x:\n            dq.pop()\n        dq.append(i)\n        if i >= k - 1:\n            res.append(nums[dq[0]])\n    return res",
+      "cpp": "vector<int> maxSlidingWindow(vector<int>& nums, int k) {\n    deque<int> dq;\n    vector<int> res;\n    for (int i = 0; i < nums.size(); i++) {\n        if (!dq.empty() && dq.front() == i - k) dq.pop_front();\n        while (!dq.empty() && nums[i] >= nums[dq.back()]) dq.pop_back();\n        dq.push_back(i);\n        if (i >= k - 1) res.push_back(nums[dq.front()]);\n    }\n    return res;\n}",
+      "java": "public int[] maxSlidingWindow(int[] nums, int k) {\n    int n = nums.length;\n    int[] res = new int[n - k + 1];\n    Deque<Integer> dq = new ArrayDeque<>();\n    for (int i = 0; i < n; i++) {\n        if (!dq.isEmpty() && dq.peekFirst() == i - k) dq.pollFirst();\n        while (!dq.isEmpty() && nums[i] >= nums[dq.peekLast()]) dq.pollLast();\n        dq.offerLast(i);\n        if (i >= k - 1) res[i - k + 1] = nums[dq.peekFirst()];\n    }\n    return res;\n}",
+      "c": "int* maxSlidingWindow(int* nums, int n, int k, int* returnSize) {\n    int* res = (int*)malloc((n - k + 1) * sizeof(int));\n    int* dq = (int*)malloc(n * sizeof(int));\n    int head = 0, tail = 0, count = 0;\n    for (int i = 0; i < n; i++) {\n        if (head < tail && dq[head] == i - k) head++;\n        while (head < tail && nums[i] >= nums[dq[tail - 1]]) tail--;\n        dq[tail++] = i;\n        if (i >= k - 1) res[count++] = nums[dq[head]];\n    }\n    free(dq);\n    *returnSize = count;\n    return res;\n}",
+      "javascript": "function maxSlidingWindow(nums, k) {\n    const dq = [];\n    const res = [];\n    for (let i = 0; i < nums.length; i++) {\n        if (dq.length && dq[0] === i - k) dq.shift();\n        while (dq.length && nums[i] >= nums[dq[dq.length - 1]]) dq.pop();\n        dq.push(i);\n        if (i >= k - 1) res.push(nums[dq[0]]);\n    }\n    return res;\n}"
+    },
+    "templateKey": "sliding_window"
+  },
+  {
+    "id": "binary_tree_bfs_level",
+    "category": "tree",
+    "emoji": "\ud83c\udf31",
+    "title": {
+      "en": "Binary Tree BFS (Level-Order & View Traversals)",
+      "hi": "Binary Tree BFS (Level-by-Level Traversal)"
+    },
+    "badge": {
+      "en": "Queue-Driven Layers",
+      "hi": "Horizontal Levels"
+    },
+    "timeComplexity": "O(N) Time",
+    "spaceComplexity": "O(W) Max Tree Width",
+    "whenToUse": {
+      "en": "Level-order grouping, right view of tree, zigzag traversal, finding the minimum depth of a tree.",
+      "hi": "Tree ko horizontal levels mein group karna, right view ya zigzag pattern mein print karna."
+    },
+    "triggerKeywords": [
+      "Level order traversal",
+      "zigzag level order",
+      "binary tree right side view",
+      "minimum depth of binary tree"
+    ],
+    "codeClues": {
+      "en": "queue<TreeNode*> q; q.push(root); while (!q.empty()) { int sz = q.size(); vector<int> level; while (sz--) { auto node = q.front(); q.pop(); level.push_back(node->val); if (node->left) q.push(node->left); if (node->right) q.push(node->right); } res.push_back(level); }",
+      "hi": "Queue mein root daalo; while loop mein 'sz = q.size()' se current level ke sabhi nodes ek saath process hote hain."
+    },
+    "mentalModel": "Level 0: [ Root ]\nLevel 1: [ Left, Right ]\nLevel 2: [ L-L, L-R, R-L, R-R ]",
+    "pitfalls": {
+      "en": "Not taking a snapshot of 'q.size()' at the start of the level loop, causing children pushed to be processed in the same level.",
+      "hi": "q.size() ko pehle variable mein save na karna, jisse naye add kiye bache usi level mein count ho jaate hain."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 102",
+        "title": "Binary Tree Level Order Traversal",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 199",
+        "title": "Binary Tree Right Side View",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 103",
+        "title": "Binary Tree Zigzag Level Order",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 111",
+        "title": "Minimum Depth of Binary Tree",
+        "diff": "Easy"
+      }
+    ],
+    "codeSnippets": {
+      "python": "from collections import deque\n\ndef levelOrder(root) -> list[list[int]]:\n    if not root: return []\n    res, q = [], deque([root])\n    while q:\n        level = []\n        for _ in range(len(q)):\n            node = q.popleft()\n            level.append(node.val)\n            if node.left: q.append(node.left)\n            if node.right: q.append(node.right)\n        res.append(level)\n    return res",
+      "cpp": "vector<vector<int>> levelOrder(TreeNode* root) {\n    if (!root) return {};\n    vector<vector<int>> res;\n    queue<TreeNode*> q;\n    q.push(root);\n    while (!q.empty()) {\n        int sz = q.size();\n        vector<int> level;\n        while (sz--) {\n            auto node = q.front(); q.pop();\n            level.push_back(node->val);\n            if (node->left) q.push(node->left);\n            if (node->right) q.push(node->right);\n        }\n        res.push_back(level);\n    }\n    return res;\n}",
+      "java": "public List<List<Integer>> levelOrder(TreeNode root) {\n    List<List<Integer>> res = new ArrayList<>();\n    if (root == null) return res;\n    Queue<TreeNode> q = new LinkedList<>();\n    q.offer(root);\n    while (!q.isEmpty()) {\n        int sz = q.size();\n        List<Integer> level = new ArrayList<>();\n        while (sz-- > 0) {\n            TreeNode node = q.poll();\n            level.add(node.val);\n            if (node.left != null) q.offer(node.left);\n            if (node.right != null) q.offer(node.right);\n        }\n        res.add(level);\n    }\n    return res;\n}",
+      "c": "// Level order tree BFS in C\nint** levelOrder(struct TreeNode* root, int* returnSize, int** returnColumnSizes) {\n    if (!root) { *returnSize = 0; return NULL; }\n    int** res = (int**)malloc(2000 * sizeof(int*));\n    *returnColumnSizes = (int*)malloc(2000 * sizeof(int));\n    struct TreeNode* q[2000];\n    int head = 0, tail = 0, levelCount = 0;\n    q[tail++] = root;\n    while (head < tail) {\n        int sz = tail - head;\n        res[levelCount] = (int*)malloc(sz * sizeof(int));\n        (*returnColumnSizes)[levelCount] = sz;\n        for (int i = 0; i < sz; i++) {\n            struct TreeNode* node = q[head++];\n            res[levelCount][i] = node->val;\n            if (node->left) q[tail++] = node->left;\n            if (node->right) q[tail++] = node->right;\n        }\n        levelCount++;\n    }\n    *returnSize = levelCount;\n    return res;\n}",
+      "javascript": "function levelOrder(root) {\n    if (!root) return [];\n    const res = [];\n    const q = [root];\n    while (q.length) {\n        const sz = q.length;\n        const level = [];\n        for (let i = 0; i < sz; i++) {\n            const node = q.shift();\n            level.push(node.val);\n            if (node.left) q.push(node.left);\n            if (node.right) q.push(node.right);\n        }\n        res.push(level);\n    }\n    return res;\n}"
+    },
+    "templateKey": "tree_dfs"
+  },
+  {
+    "id": "topological_sort_kahn",
+    "category": "dsu",
+    "emoji": "\ud83d\udccb",
+    "title": {
+      "en": "Topological Sort (Kahn's In-Degree Algorithm)",
+      "hi": "Topological Sort (Course Schedule & Task Order)"
+    },
+    "badge": {
+      "en": "Directed Acyclic Graph (DAG)",
+      "hi": "Dependency Ordering"
+    },
+    "timeComplexity": "O(V + E) Time",
+    "spaceComplexity": "O(V) Queue & In-Degree",
+    "whenToUse": {
+      "en": "Determining task execution order with prerequisite dependencies (Course Schedule I & II, build systems, alien dictionary).",
+      "hi": "Prerequisite dependencies solve karna (jaise Course Schedule: kaunsa course pehle padhein), cycle dhoondhna."
+    },
+    "triggerKeywords": [
+      "Course schedule",
+      "prerequisites",
+      "topological order",
+      "directed acyclic graph",
+      "alien dictionary",
+      "dependency resolution"
+    ],
+    "codeClues": {
+      "en": "vector<int> inDegree(n, 0); for (auto& e : edges) inDegree[e[0]]++; queue<int> q; for (int i = 0; i < n; i++) if (inDegree[i] == 0) q.push(i);",
+      "hi": "In-degree array bante hain; jis node ka in-degree 0 ho use queue mein daalo aur uske neighbors ka in-degree decrement karo."
+    },
+    "mentalModel": "[ Course A ] \u2500\u2500\u25b6 [ Course B ] \u2500\u2500\u25b6 [ Course C ]\nStart with 0-dependency nodes. Freeing a node unlocks downstream tasks.",
+    "pitfalls": {
+      "en": "Not detecting cycles: if total processed nodes in the queue is strictly less than N, a cycle exists (deadlock).",
+      "hi": "Cycle check bhool jana: agar processed nodes ki ginti N se kam hai toh iska matlab graph mein cycle hai (deadlock)."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 207",
+        "title": "Course Schedule (Cycle in DAG)",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 210",
+        "title": "Course Schedule II (Order of Tasks)",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 269",
+        "title": "Alien Dictionary",
+        "diff": "Hard"
+      }
+    ],
+    "codeSnippets": {
+      "python": "from collections import deque\n\ndef canFinish(numCourses: int, prerequisites: list[list[int]]) -> bool:\n    adj = {i: [] for i in range(numCourses)}\n    in_degree = [0] * numCourses\n    for crs, pre in prerequisites:\n        adj[pre].append(crs)\n        in_degree[crs] += 1\n    q = deque([i for i in range(numCourses) if in_degree[i] == 0])\n    count = 0\n    while q:\n        node = q.popleft()\n        count += 1\n        for nbr in adj[node]:\n            in_degree[nbr] -= 1\n            if in_degree[nbr] == 0:\n                q.append(nbr)\n    return count == numCourses",
+      "cpp": "bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {\n    vector<vector<int>> adj(numCourses);\n    vector<int> inDegree(numCourses, 0);\n    for (auto& p : prerequisites) {\n        adj[p[1]].push_back(p[0]);\n        inDegree[p[0]]++;\n    }\n    queue<int> q;\n    for (int i = 0; i < numCourses; i++)\n        if (inDegree[i] == 0) q.push(i);\n    int count = 0;\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        count++;\n        for (int v : adj[u]) {\n            if (--inDegree[v] == 0) q.push(v);\n        }\n    }\n    return count == numCourses;\n}",
+      "java": "public boolean canFinish(int numCourses, int[][] prerequisites) {\n    List<List<Integer>> adj = new ArrayList<>();\n    for (int i = 0; i < numCourses; i++) adj.add(new ArrayList<>());\n    int[] inDegree = new int[numCourses];\n    for (int[] p : prerequisites) {\n        adj.get(p[1]).add(p[0]);\n        inDegree[p[0]]++;\n    }\n    Queue<Integer> q = new LinkedList<>();\n    for (int i = 0; i < numCourses; i++)\n        if (inDegree[i] == 0) q.offer(i);\n    int count = 0;\n    while (!q.isEmpty()) {\n        int u = q.poll();\n        count++;\n        for (int v : adj.get(u)) {\n            if (--inDegree[v] == 0) q.offer(v);\n        }\n    }\n    return count == numCourses;\n}",
+      "c": "bool canFinish(int numCourses, int** prerequisites, int prerequisitesSize, int* prerequisitesColSize) {\n    int inDegree[numCourses];\n    memset(inDegree, 0, sizeof(inDegree));\n    for (int i = 0; i < prerequisitesSize; i++) inDegree[prerequisites[i][0]]++;\n    int q[numCourses], head = 0, tail = 0;\n    for (int i = 0; i < numCourses; i++) if (inDegree[i] == 0) q[tail++] = i;\n    int count = 0;\n    while (head < tail) {\n        int u = q[head++];\n        count++;\n        for (int i = 0; i < prerequisitesSize; i++) {\n            if (prerequisites[i][1] == u) {\n                if (--inDegree[prerequisites[i][0]] == 0) q[tail++] = prerequisites[i][0];\n            }\n        }\n    }\n    return count == numCourses;\n}",
+      "javascript": "function canFinish(numCourses, prerequisites) {\n    const adj = Array.from({ length: numCourses }, () => []);\n    const inDegree = new Array(numCourses).fill(0);\n    for (const [crs, pre] of prerequisites) {\n        adj[pre].push(crs);\n        inDegree[crs]++;\n    }\n    const q = [];\n    for (let i = 0; i < numCourses; i++) if (inDegree[i] === 0) q.push(i);\n    let count = 0;\n    while (q.length) {\n        const u = q.shift();\n        count++;\n        for (const v of adj[u]) {\n            if (--inDegree[v] === 0) q.push(v);\n        }\n    }\n    return count === numCourses;\n}"
+    },
+    "templateKey": "graph_bfs"
+  },
+  {
+    "id": "dsu_union_find",
+    "category": "dsu",
+    "emoji": "\u26a1",
+    "title": {
+      "en": "Disjoint Set Union (DSU / Union-Find)",
+      "hi": "Disjoint Set Union (DSU / Union-Find)"
+    },
+    "badge": {
+      "en": "Nearly O(1) \u03b1(N)",
+      "hi": "Path Compression & Rank"
+    },
+    "timeComplexity": "O(\u03b1(N)) Amortized \u2248 O(1)",
+    "spaceComplexity": "O(N) Parent & Rank Arrays",
+    "whenToUse": {
+      "en": "Dynamic connectivity, Kruskal's Minimum Spanning Tree, counting connected components without BFS/DFS, detecting cycles in undirected graphs.",
+      "hi": "Nodes ko aapas mein jodna, cycle check karna, components ginna, Kruskal's MST algorithm."
+    },
+    "triggerKeywords": [
+      "Union find",
+      "disjoint set",
+      "redundant connection",
+      "number of provinces",
+      "connected components dynamically",
+      "kruskal MST"
+    ],
+    "codeClues": {
+      "en": "int find(int i) { return parent[i] == i ? i : parent[i] = find(parent[i]); }\nbool unite(int i, int j) { int r1 = find(i), r2 = find(j); if (r1 == r2) return false; parent[r1] = r2; return true; }",
+      "hi": "'find' function path compression se root nikalta hai; 'unite' dono sets ko jodkar agar pehle se judhe hain toh cycle detect karta hai."
+    },
+    "mentalModel": "Trees flattening upon find: [ Node ] \u2500\u2500\u25b6 [ Parent ] \u2500\u2500\u25b6 [ Root ] becomes [ Node ] \u2500\u2500\u25b6 [ Root ].",
+    "pitfalls": {
+      "en": "Forgetting path compression in find(): without 'parent[i] = find(parent[i])', the tree degenerates into a linear linked list of O(N) depth.",
+      "hi": "Path compression bhool jana jisse find() O(N) worst case ban jata hai."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 684",
+        "title": "Redundant Connection (Cycle in Graph)",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 547",
+        "title": "Number of Provinces",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 200",
+        "title": "Number of Islands (DSU approach)",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "class DSU:\n    def __init__(self, n: int):\n        self.parent = list(range(n + 1))\n        self.rank = [1] * (n + 1)\n    def find(self, i: int) -> int:\n        if self.parent[i] != i:\n            self.parent[i] = self.find(self.parent[i])\n        return self.parent[i]\n    def union(self, i: int, j: int) -> bool:\n        r1, r2 = self.find(i), self.find(j)\n        if r1 == r2: return False\n        if self.rank[r1] < self.rank[r2]: r1, r2 = r2, r1\n        self.parent[r2] = r1\n        self.rank[r1] += self.rank[r2]\n        return True",
+      "cpp": "class DSU {\n    vector<int> parent, rank;\npublic:\n    DSU(int n) : parent(n + 1), rank(n + 1, 1) {\n        iota(parent.begin(), parent.end(), 0);\n    }\n    int find(int i) {\n        return parent[i] == i ? i : parent[i] = find(parent[i]);\n    }\n    bool unite(int i, int j) {\n        int r1 = find(i), r2 = find(j);\n        if (r1 == r2) return false;\n        if (rank[r1] < rank[r2]) swap(r1, r2);\n        parent[r2] = r1;\n        rank[r1] += rank[r2];\n        return true;\n    }\n};",
+      "java": "class DSU {\n    int[] parent, rank;\n    public DSU(int n) {\n        parent = new int[n + 1];\n        rank = new int[n + 1];\n        for (int i = 0; i <= n; i++) { parent[i] = i; rank[i] = 1; }\n    }\n    public int find(int i) {\n        return parent[i] == i ? i : (parent[i] = find(parent[i]));\n    }\n    public boolean union(int i, int j) {\n        int r1 = find(i), r2 = find(j);\n        if (r1 == r2) return false;\n        if (rank[r1] < rank[r2]) { int t = r1; r1 = r2; r2 = t; }\n        parent[r2] = r1;\n        rank[r1] += rank[r2];\n        return true;\n    }\n}",
+      "c": "typedef struct {\n    int parent[1005];\n    int rank[1005];\n} DSU;\nvoid dsuInit(DSU* d, int n) {\n    for (int i = 0; i <= n; i++) { d->parent[i] = i; d->rank[i] = 1; }\n}\nint dsuFind(DSU* d, int i) {\n    return d->parent[i] == i ? i : (d->parent[i] = dsuFind(d, d->parent[i]));\n}\nbool dsuUnion(DSU* d, int i, int j) {\n    int r1 = dsuFind(d, i), r2 = dsuFind(d, j);\n    if (r1 == r2) return false;\n    d->parent[r2] = r1;\n    return true;\n}",
+      "javascript": "class DSU {\n    constructor(n) {\n        this.parent = Array.from({ length: n + 1 }, (_, i) => i);\n        this.rank = new Array(n + 1).fill(1);\n    }\n    find(i) {\n        return this.parent[i] === i ? i : (this.parent[i] = this.find(this.parent[i]));\n    }\n    union(i, j) {\n        let r1 = this.find(i), r2 = this.find(j);\n        if (r1 === r2) return false;\n        if (this.rank[r1] < this.rank[r2]) [r1, r2] = [r2, r1];\n        this.parent[r2] = r1;\n        this.rank[r1] += this.rank[r2];\n        return true;\n    }\n}"
+    },
+    "templateKey": "graph_bfs"
+  },
+  {
+    "id": "lis_patience_sort",
+    "category": "dp",
+    "emoji": "\ud83d\udcc8",
+    "title": {
+      "en": "Longest Increasing Subsequence (LIS - O(N log N))",
+      "hi": "Longest Increasing Subsequence (O(N log N) Patience Sorting)"
+    },
+    "badge": {
+      "en": "DP + Binary Search",
+      "hi": "Patience Card Solitaire"
+    },
+    "timeComplexity": "O(N log N) Time",
+    "spaceComplexity": "O(N) Tails Array",
+    "whenToUse": {
+      "en": "Finding the longest strictly increasing subsequence length in O(N log N), Russian Doll Envelopes, building bridge crossings without intersections.",
+      "hi": "Subsequence ki maximum length nikalna jo strictly increasing ho, O(N log N) time mein (Russian Doll Envelopes)."
+    },
+    "triggerKeywords": [
+      "Longest increasing subsequence",
+      "russian doll envelopes",
+      "patience sorting",
+      "tails binary search",
+      "lower_bound in DP"
+    ],
+    "codeClues": {
+      "en": "vector<int> tails; for (int x : nums) { auto it = lower_bound(tails.begin(), tails.end(), x); if (it == tails.end()) tails.push_back(x); else *it = x; } return tails.size();",
+      "hi": "tails array mein binary search (lower_bound) se search karte hain; agar number sabse bada hai toh append, warna pehla element replace karte hain."
+    },
+    "mentalModel": "Patience Solitaire: Piles of cards. Place each incoming card on the leftmost pile whose top card is >= current card. If none, create a new pile.",
+    "pitfalls": {
+      "en": "Thinking tails stores the actual subsequence elements (it does NOT store the actual sequence, only the minimal tail candidates for each length).",
+      "hi": "Yeh sochna ki tails array actual sequence hai; tails sirf lengths ke minimal tail candidates rakhta hai."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 300",
+        "title": "Longest Increasing Subsequence",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 354",
+        "title": "Russian Doll Envelopes",
+        "diff": "Hard"
+      },
+      {
+        "num": "LC 673",
+        "title": "Number of Longest Increasing Subsequences",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "import bisect\n\ndef lengthOfLIS(nums: list[int]) -> int:\n    tails = []\n    for x in nums:\n        idx = bisect.bisect_left(tails, x)\n        if idx == len(tails):\n            tails.append(x)\n        else:\n            tails[idx] = x\n    return len(tails)",
+      "cpp": "int lengthOfLIS(vector<int>& nums) {\n    vector<int> tails;\n    for (int x : nums) {\n        auto it = lower_bound(tails.begin(), tails.end(), x);\n        if (it == tails.end()) tails.push_back(x);\n        else *it = x;\n    }\n    return tails.size();\n}",
+      "java": "public int lengthOfLIS(int[] nums) {\n    List<Integer> tails = new ArrayList<>();\n    for (int x : nums) {\n        int idx = Collections.binarySearch(tails, x);\n        if (idx < 0) idx = -(idx + 1);\n        if (idx == tails.size()) tails.add(x);\n        else tails.set(idx, x);\n    }\n    return tails.size();\n}",
+      "c": "int lengthOfLIS(int* nums, int n) {\n    int tails[n], len = 0;\n    for (int i = 0; i < n; i++) {\n        int low = 0, high = len - 1, idx = len;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (tails[mid] >= nums[i]) { idx = mid; high = mid - 1; }\n            else low = mid + 1;\n        }\n        if (idx == len) tails[len++] = nums[i];\n        else tails[idx] = nums[i];\n    }\n    return len;\n}",
+      "javascript": "function lengthOfLIS(nums) {\n    const tails = [];\n    for (const x of nums) {\n        let low = 0, high = tails.length - 1, idx = tails.length;\n        while (low <= high) {\n            const mid = Math.floor(low + (high - low) / 2);\n            if (tails[mid] >= x) { idx = mid; high = mid - 1; }\n            else low = mid + 1;\n        }\n        if (idx === tails.length) tails.push(x);\n        else tails[idx] = x;\n    }\n    return tails.length;\n}"
+    },
+    "templateKey": "sliding_window"
+  },
+  {
+    "id": "prefix_sum_diff_array",
+    "category": "prefix",
+    "emoji": "\u2795",
+    "title": {
+      "en": "Prefix Sums & Difference Arrays",
+      "hi": "Prefix Sums & Difference Arrays (Range Updates in O(1))"
+    },
+    "badge": {
+      "en": "O(1) Range Queries / Updates",
+      "hi": "Cumulative Balances"
+    },
+    "timeComplexity": "O(N) Precomputation, O(1) Query",
+    "spaceComplexity": "O(N) Prefix Array",
+    "whenToUse": {
+      "en": "Subarray Sum Equals K (Prefix Sum + Hash Map), range sum queries (prefix[R] - prefix[L-1]), or applying range additions [L, R] += val in O(1) time via Difference Arrays.",
+      "hi": "Subarray ka sum K ke barabar nikalna, bar-bar range sum mangna, ya multiple range updates ko O(1) mein karna."
+    },
+    "triggerKeywords": [
+      "Subarray sum equals K",
+      "range sum query",
+      "difference array",
+      "corporate flight bookings",
+      "cumulative sum"
+    ],
+    "codeClues": {
+      "en": "Prefix sum: pref[i] = pref[i-1] + nums[i]; Range sum: pref[R] - pref[L-1];\nDiff array: diff[L] += val; diff[R+1] -= val; Run prefix sum over diff to get final array.",
+      "hi": "diff[L] mein +val aur diff[R+1] mein -val karke aakhri mein prefix sum nikalne se saare range updates O(N) mein merge ho jaate hain."
+    },
+    "mentalModel": "Difference Array: Adding +5 at index 2 and -5 at index 6 means running prefix sum maintains +5 across range [2..5] automatically.",
+    "pitfalls": {
+      "en": "Forgetting to initialize the hash map with {0: 1} in Subarray Sum Equals K (a subarray starting at index 0 requires prefix sum 0 to exist in map).",
+      "hi": "Hash map mein {0: 1} initialize karna bhool jana, jisse index 0 se shuru hone wale valid subarrays count nahi ho paate."
+    },
+    "classicProblems": [
+      {
+        "num": "LC 560",
+        "title": "Subarray Sum Equals K",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 303",
+        "title": "Range Sum Query - Immutable",
+        "diff": "Easy"
+      },
+      {
+        "num": "LC 1109",
+        "title": "Corporate Flight Bookings (Diff Array)",
+        "diff": "Medium"
+      },
+      {
+        "num": "LC 525",
+        "title": "Contiguous Array (Equal 0s and 1s)",
+        "diff": "Medium"
+      }
+    ],
+    "codeSnippets": {
+      "python": "def subarraySum(nums: list[int], k: int) -> int:\n    prefix_count = {0: 1}\n    curr_sum = ans = 0\n    for x in nums:\n        curr_sum += x\n        ans += prefix_count.get(curr_sum - k, 0)\n        prefix_count[curr_sum] = prefix_count.get(curr_sum, 0) + 1\n    return ans",
+      "cpp": "int subarraySum(vector<int>& nums, int k) {\n    unordered_map<int, int> prefixCount;\n    prefixCount[0] = 1;\n    int currSum = 0, ans = 0;\n    for (int x : nums) {\n        currSum += x;\n        if (prefixCount.count(currSum - k)) ans += prefixCount[currSum - k];\n        prefixCount[currSum]++;\n    }\n    return ans;\n}",
+      "java": "public int subarraySum(int[] nums, int k) {\n    Map<Integer, Integer> prefixCount = new HashMap<>();\n    prefixCount.put(0, 1);\n    int currSum = 0, ans = 0;\n    for (int x : nums) {\n        currSum += x;\n        ans += prefixCount.getOrDefault(currSum - k, 0);\n        prefixCount.put(currSum, prefixCount.getOrDefault(currSum, 0) + 1);\n    }\n    return ans;\n}",
+      "c": "// Prefix sum query on immutable array\nint rangeSum(int* prefix, int L, int R) {\n    return L == 0 ? prefix[R] : prefix[R] - prefix[L - 1];\n}",
+      "javascript": "function subarraySum(nums, k) {\n    const map = new Map([[0, 1]]);\n    let currSum = 0, ans = 0;\n    for (const x of nums) {\n        currSum += x;\n        ans += map.get(currSum - k) || 0;\n        map.set(currSum, (map.get(currSum) || 0) + 1);\n    }\n    return ans;\n}"
+    },
+    "templateKey": "two_sum"
+  }
+];
+
+    let explainLang = 'english';
+    let currentCategory = 'all';
+    let searchQuery = '';
+    const cardLangState = {};
+
+    function setCardLang(cardId, lang) {
+      cardLangState[cardId] = lang;
+      const snippetEl = document.getElementById(`code_snippet_${cardId}`);
+      const linkEl = document.getElementById(`launch_btn_${cardId}`);
+      const item = CHEATSHEETS_DATA.find(x => x.id === cardId);
+      if (item && snippetEl) {
+        snippetEl.innerText = item.codeSnippets[lang] || item.codeSnippets.python;
+      }
+      if (item && linkEl) {
+        linkEl.href = `index.html?template=${item.templateKey}&lang=${lang}`;
+      }
+      // Update active button styles for this card
+      document.querySelectorAll(`[data-card-btn="${cardId}"]`).forEach(btn => {
+        if (btn.getAttribute('data-lang') === lang) {
+          btn.className = "px-1.5 py-0.5 rounded bg-amber-300 text-slate-900 font-black shadow-sm transition-all inline-flex items-center gap-1";
+        } else {
+          btn.className = "px-1.5 py-0.5 rounded text-slate-600 hover:text-slate-900 transition-all inline-flex items-center gap-1";
+        }
+      });
+    }
+
+    function copySnippet(cardId) {
+      const snippetEl = document.getElementById(`code_snippet_${cardId}`);
+      if (snippetEl) {
+        navigator.clipboard.writeText(snippetEl.innerText).then(() => {
+          const btn = document.getElementById(`copy_btn_${cardId}`);
+          if (btn) {
+            const old = btn.innerText;
+            btn.innerText = 'Copied! ✓';
+            btn.classList.add('bg-emerald-300');
+            setTimeout(() => { btn.innerText = old; btn.classList.remove('bg-emerald-300'); }, 1500);
+          }
+        });
+      }
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cheatsheetGrid');
+      const emptyState = document.getElementById('noResultsState');
+      grid.innerHTML = '';
+
+      const filtered = CHEATSHEETS_DATA.filter(item => {
+        const matchesCategory = currentCategory === 'all' || item.category === currentCategory;
+        if (!matchesCategory) return false;
+
+        if (!searchQuery) return true;
+        const q = searchQuery.toLowerCase();
+        const titleMatch = (item.title.en && item.title.en.toLowerCase().includes(q)) || (item.title.hi && item.title.hi.toLowerCase().includes(q));
+        const whenMatch = (item.whenToUse.en && item.whenToUse.en.toLowerCase().includes(q)) || (item.whenToUse.hi && item.whenToUse.hi.toLowerCase().includes(q));
+        const keywordMatch = item.triggerKeywords && item.triggerKeywords.some(k => k.toLowerCase().includes(q));
+        const problemMatch = item.classicProblems && item.classicProblems.some(p => p.title.toLowerCase().includes(q) || p.num.toLowerCase().includes(q));
+        return titleMatch || whenMatch || keywordMatch || problemMatch;
+      });
+
+      if (filtered.length === 0) {
+        grid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      grid.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "neuro-card rounded-xl p-4 sm:p-5 border-2 border-slate-700 bg-slate-100 flex flex-col justify-between shadow-[4px_4px_0px_0px_#334155]";
+        
+        const titleText = explainLang === 'hinglish' ? item.title.hi : item.title.en;
+        const badgeText = explainLang === 'hinglish' ? item.badge.hi : item.badge.en;
+        const whenText = explainLang === 'hinglish' ? item.whenToUse.hi : item.whenToUse.en;
+        const cluesText = explainLang === 'hinglish' ? item.codeClues.hi : item.codeClues.en;
+        const pitfallsText = explainLang === 'hinglish' ? item.pitfalls.hi : item.pitfalls.en;
+
+        const problemsHtml = (item.classicProblems || []).map(p => {
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white border border-slate-400 font-mono text-[10px] text-slate-800 font-bold shadow-sm">${p.num} ${p.title}</span>`;
+        }).join(' ');
+
+        const selectedLang = cardLangState[item.id] || 'python';
+        const initialCode = item.codeSnippets ? (item.codeSnippets[selectedLang] || item.codeSnippets.python) : '';
+
+        card.innerHTML = `
+          <div>
+            <!-- Header Badges -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <div class="w-10 h-10 rounded-lg bg-amber-300 border-2 border-slate-700 flex items-center justify-center text-lg font-black shadow-[2px_2px_0px_#334155]">
+                  ${item.emoji}
+                </div>
+                <span class="text-[10px] font-mono font-black uppercase bg-slate-200 border border-slate-700 px-2 py-0.5 rounded text-slate-800">
+                  ${badgeText}
+                </span>
+              </div>
+              <div class="flex items-center gap-1 font-mono text-[10px] font-black">
+                <span class="bg-amber-300 border border-slate-700 px-2 py-0.5 rounded text-slate-900 shadow-[1px_1px_0px_#334155]">${item.timeComplexity}</span>
+                <span class="bg-emerald-300 border border-slate-700 px-2 py-0.5 rounded text-slate-900 shadow-[1px_1px_0px_#334155]">${item.spaceComplexity}</span>
+              </div>
+            </div>
+
+            <!-- Title -->
+            <h3 class="text-base font-black text-slate-900 mb-2 leading-snug">${titleText}</h3>
+
+            <!-- When to use -->
+            <div class="mb-3">
+              <span class="text-[10px] font-black uppercase text-amber-800 tracking-wider block mb-0.5">
+                ${explainLang === 'hinglish' ? 'KAB USE KAREIN (PROBLEM CLUES):' : 'WHEN TO USE & PROBLEM CLUES:'}
+              </span>
+              <p class="text-xs font-bold text-slate-700 leading-relaxed">${whenText}</p>
+            </div>
+
+            <!-- Code clues & Mental Model -->
+            <div class="bg-white border-2 border-slate-700 rounded-lg p-3 text-[11px] font-mono shadow-[2px_2px_0px_#334155] space-y-1.5 mb-3">
+              <div>
+                <span class="font-black text-slate-600 block text-[10px] uppercase">
+                  ${explainLang === 'hinglish' ? 'CODE AST SIGNATURE / SYNTAX CLUES:' : 'CODE AST SIGNATURE / SYNTAX CLUES:'}
+                </span>
+                <span class="text-slate-800 font-semibold leading-relaxed">${cluesText}</span>
+              </div>
+              ${item.mentalModel ? `
+              <div class="pt-2 border-t border-slate-300">
+                <span class="font-black text-slate-600 block text-[10px] uppercase">Mental Model:</span>
+                <pre class="text-[10px] text-slate-800 font-mono whitespace-pre overflow-x-auto py-1 bg-slate-50 border border-slate-200 rounded p-1.5">${item.mentalModel}</pre>
+              </div>` : ''}
+            </div>
+
+            <!-- Multi-Language Code Blueprint (5 Compilers) -->
+            ${item.codeSnippets ? `
+            <div class="mb-3 bg-slate-200 border-2 border-slate-700 rounded-lg p-2.5 shadow-[2px_2px_0px_#334155]">
+              <div class="flex items-center justify-between mb-1.5 flex-wrap gap-1">
+                <span class="text-[10px] font-black uppercase tracking-wider text-slate-800">💻 Code Blueprint:</span>
+                <div class="flex items-center gap-1 bg-white border border-slate-700 p-0.5 rounded text-[10px] font-bold">
+                  <button data-card-btn="${item.id}" data-lang="python" onclick="setCardLang('${item.id}', 'python')" class="px-1.5 py-0.5 rounded transition-all inline-flex items-center gap-1 ${selectedLang === 'python' ? 'bg-amber-300 text-slate-900 font-black shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                    <img src="/lib/icons/python.svg" alt="Python" class="w-3 h-3 object-contain"> Python
+                  </button>
+                  <button data-card-btn="${item.id}" data-lang="cpp" onclick="setCardLang('${item.id}', 'cpp')" class="px-1.5 py-0.5 rounded transition-all inline-flex items-center gap-1 ${selectedLang === 'cpp' ? 'bg-amber-300 text-slate-900 font-black shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                    <img src="/lib/icons/cpp.svg" alt="C++" class="w-3 h-3 object-contain"> C++
+                  </button>
+                  <button data-card-btn="${item.id}" data-lang="java" onclick="setCardLang('${item.id}', 'java')" class="px-1.5 py-0.5 rounded transition-all inline-flex items-center gap-1 ${selectedLang === 'java' ? 'bg-amber-300 text-slate-900 font-black shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                    <img src="/lib/icons/java.svg" alt="Java" class="w-3 h-3 object-contain"> Java
+                  </button>
+                  <button data-card-btn="${item.id}" data-lang="c" onclick="setCardLang('${item.id}', 'c')" class="px-1.5 py-0.5 rounded transition-all inline-flex items-center gap-1 ${selectedLang === 'c' ? 'bg-amber-300 text-slate-900 font-black shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                    <img src="/lib/icons/c.svg" alt="C" class="w-3 h-3 object-contain"> C
+                  </button>
+                  <button data-card-btn="${item.id}" data-lang="javascript" onclick="setCardLang('${item.id}', 'javascript')" class="px-1.5 py-0.5 rounded transition-all inline-flex items-center gap-1 ${selectedLang === 'javascript' ? 'bg-amber-300 text-slate-900 font-black shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                    <img src="/lib/icons/javascript.svg" alt="JS" class="w-3 h-3 object-contain rounded-sm"> JS
+                  </button>
+                </div>
+              </div>
+              <pre id="code_snippet_${item.id}" class="bg-slate-900 text-emerald-400 p-2.5 rounded text-[10px] font-mono leading-relaxed overflow-x-auto max-h-[140px] border border-slate-700 shadow-inner select-all">${escapeHtml(initialCode)}</pre>
+            </div>` : ''}
+
+            <!-- Pitfalls -->
+            <div class="mb-3 p-2.5 rounded-lg bg-rose-50 border-2 border-rose-300 text-[11px]">
+              <span class="font-black text-rose-900 block text-[10px] uppercase">
+                ${explainLang === 'hinglish' ? '⚠️ INTERVIEW TRAP / PITFALL:' : '⚠️ INTERVIEW TRAP / PITFALL:'}
+              </span>
+              <p class="text-rose-950 font-bold text-[10px] leading-relaxed">${pitfallsText}</p>
+            </div>
+
+            <!-- Classic Problems -->
+            <div class="mb-4">
+              <span class="text-[10px] font-black uppercase text-slate-600 block mb-1.5 font-bold">Classic LeetCode Questions:</span>
+              <div class="flex flex-wrap gap-1.5">${problemsHtml}</div>
+            </div>
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div class="pt-3 border-t-2 border-slate-700 flex items-center justify-between gap-2 mt-auto">
+            <div class="flex items-center gap-2 flex-nowrap w-full sm:w-auto">
+              <a id="launch_btn_${item.id}" href="index.html?template=${item.templateKey}&lang=${selectedLang}" class="neuro-btn neuro-btn-primary px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-black flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[34px] flex-1 sm:flex-initial">
+                <span>⚡ Launch in Studio</span>
+                <span>➔</span>
+              </a>
+              <button id="copy_btn_${item.id}" onclick="copySnippet('${item.id}')" class="neuro-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 whitespace-nowrap min-h-[34px] shrink-0 flex items-center justify-center gap-1">
+                📋 Copy
+              </button>
+            </div>
+            <span class="hidden md:inline-block text-[10px] font-black text-slate-500 whitespace-nowrap">Verified ✓</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (searchQuery.length > 0) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+      renderCards();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      document.getElementById('searchBox').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderCards();
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        if (btn.getAttribute('data-cat') === cat) {
+          btn.className = "filter-pill neuro-btn lang-pill-active px-3 py-1.5 rounded-lg text-xs font-black";
+        } else {
+          btn.className = "filter-pill neuro-btn px-3 py-1.5 rounded-lg text-xs font-black";
+        }
+      });
+      renderCards();
+    }
+
+    function setExplainLang(lang) {
+      explainLang = lang;
+      const btnEn = document.getElementById('expLang_english');
+      const hiBtn = document.getElementById('expLang_hinglish');
+      const curEl = document.getElementById('heroTitleCursive');
+
+      if (lang === 'hinglish') {
+        hiBtn.className = "px-2.5 py-1 bg-slate-700 text-slate-100 transition-colors cursor-pointer";
+        btnEn.className = "px-2.5 py-1 text-slate-700 hover:bg-slate-300 transition-colors cursor-pointer";
+        document.getElementById('heroBadgeText').innerText = 'Dedicated Algorithm & DSA Pehchan Encyclopedia';
+        document.getElementById('heroTitleMain').innerText = 'Har Algorithm Ko Fodo.';
+        document.getElementById('heroTitleSub').innerText = 'Interviews Crack Karo ';
+        if (curEl) curEl.innerText = 'Bebak Andaaz Me.';
+        document.getElementById('heroDescText').innerText = 'Internet par maujood har trick, pattern aur algorithm—Python, C++, Java, C aur JS ke blueprints, AST clues, mental models aur time/space bounds ke saath.';
+        document.getElementById('searchBox').placeholder = '🔍 Pattern, keyword ya question search karein (jaise cycle, knapsack, window, trie, O(1))...';
+      } else {
+        btnEn.className = "px-2.5 py-1 bg-slate-700 text-slate-100 transition-colors cursor-pointer";
+        hiBtn.className = "px-2.5 py-1 text-slate-700 hover:bg-slate-300 transition-colors cursor-pointer";
+        document.getElementById('heroBadgeText').innerText = 'Master Decision Matrix & Comprehensive DSA Recognition Guide';
+        document.getElementById('heroTitleMain').innerText = 'Crush Every Algorithm.';
+        document.getElementById('heroTitleSub').innerText = 'Ace Your Interviews ';
+        if (curEl) curEl.innerText = 'Fearlessly.';
+        document.getElementById('heroDescText').innerText = 'Every trick, pattern, and algorithm across the internet—with complete multi-language blueprints for Python, C++, Java, C & JavaScript, AST clues, mental models, time & space complexities, and pitfalls.';
+        document.getElementById('searchBox').placeholder = '🔍 Search any algorithm, pattern, keyword, or problem (e.g. cycle, knapsack, window, trie, dsu, O(1))...';
+      }
+
+      renderCards();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Initial render
+    renderCards();
+  </script>
+</body>
+</html>

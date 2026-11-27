@@ -1,0 +1,20 @@
+{
+  "name": "codyr-code-animator",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Universal Code Animator & Dry-Runner for C, C++, Java, Python & JavaScript",
+  "main": "index.html",
+  "scripts": {
+    "start": "python server.py"
+  },
+  "keywords": [
+    "dsa",
+    "algorithm-visualizer",
+    "code-animator",
+    "leetcode",
+    "python",
+    "cpp",
+    "java"
+  ],
+  "author": "Codyr Team"
+}
